@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lonsi Construction — From Sketch to Structure | Enfield Builders</title>
+<meta name="description" content="Lonsi Construction Ltd — trusted Enfield builders with 20+ years of experience. Extensions, renovations, loft conversions and new builds across North London. From first sketch to finished home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/hero-1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C2703D'/%3E%3Cg fill='%23FBF8F3'%3E%3Crect x='7' y='11' width='2.6' height='13'/%3E%3Crect x='14.7' y='11' width='2.6' height='13'/%3E%3Crect x='22.4' y='11' width='2.6' height='13'/%3E%3Crect x='5' y='8.5' width='22' height='2.6'/%3E%3Crect x='5.5' y='24' width='21' height='2.4'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ================= PRELOADER: "drawing the sketch" ================= -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <svg class="pre-draw" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+      <!-- classical facade drawn as blueprint line-art; strokes animate on -->
+      <g class="pre-strokes" stroke="#F1E9DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- ground line -->
+        <path class="pl" d="M20 158 H220"/>
+        <!-- pediment / roof -->
+        <path class="pl" d="M50 60 L120 28 L190 60"/>
+        <path class="pl" d="M50 60 H190"/>
+        <path class="pl" d="M46 68 H194"/>
+        <!-- entablature -->
+        <path class="pl" d="M52 68 V80 H188 V68"/>
+        <!-- columns -->
+        <path class="pl" d="M64 80 V150 M64 150 H74 M74 150 V80"/>
+        <path class="pl" d="M98 80 V150 M98 150 H108 M108 150 V80"/>
+        <path class="pl" d="M132 80 V150 M132 150 H142 M142 150 V80"/>
+        <path class="pl" d="M166 80 V150 M166 150 H176 M176 150 V80"/>
+        <!-- steps -->
+        <path class="pl" d="M56 150 H184 M50 158 H190"/>
+        <!-- terracotta guide dims -->
+        <path class="pl pl-accent" stroke="#C2703D" d="M120 20 V12 M116 16 H124"/>
+      </g>
+    </svg>
+    <div class="pre-brand">
+      <span class="pre-name">LONSI</span>
+      <span class="pre-sub">Construction</span>
+    </div>
+    <div class="pre-status" id="preStatus">Drawing the plans…</div>
+    <div class="pre-bar"><span class="pre-bar-fill" id="preBarFill"></span></div>
+  </div>
+</div>
+
+<script>
+/* Preloader: sketch-drawing intro. Advances status lines and a progress bar,
+   then fades out once the page (and hero images) have loaded. Hard cap so it
+   never blocks the user for long. */
+(function(){
+  var pre = document.getElementById('preloader');
+  if(!pre) return;
+  var bar = document.getElementById('preBarFill');
+  var status = document.getElementById('preStatus');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lines = ['Drawing the plans…','Laying the foundations…','Raising the structure…','Finishing touches…'];
+  var i=0, pct=0;
+  document.documentElement.style.overflow='hidden'; // lock scroll while loading
+
+  var tick = setInterval(function(){
+    pct = Math.min(96, pct + Math.random()*14 + 6);
+    if(bar) bar.style.width = pct + '%';
+    var idx = Math.min(lines.length-1, Math.floor(pct/25));
+    if(idx!==i){ i=idx; if(status) status.textContent = lines[i]; }
+  }, 320);
+
+  function finish(){
+    clearInterval(tick);
+    if(bar) bar.style.width='100%';
+    if(status) status.textContent='Welcome home.';
+    setTimeout(function(){
+      pre.classList.add('done');
+      document.documentElement.style.overflow='';
+      setTimeout(function(){ pre.remove(); }, 750);
+    }, reduced?150:450);
+  }
+
+  // minimum show time so the animation is seen, then wait for load
+  var minTime = reduced ? 300 : 2200;
+  var start = Date.now();
+  function ready(){
+    var wait = Math.max(0, minTime - (Date.now()-start));
+    setTimeout(finish, wait);
+  }
+  if(document.readyState==='complete') ready();
+  else window.addEventListener('load', ready);
+  // hard safety cap
+  setTimeout(function(){ if(pre && !pre.classList.contains('done')) finish(); }, 6000);
+})();
+</script>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Lonsi Construction home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="7" fill="#C2703D"/>
+        <g fill="#FBF8F3">
+          <rect x="8.5" y="14" width="3" height="16"/>
+          <rect x="18.5" y="14" width="3" height="16"/>
+          <rect x="28.5" y="14" width="3" height="16"/>
+          <rect x="6" y="10.5" width="28" height="3.2"/>
+          <path d="M6 10.5 20 5 34 10.5 Z" opacity=".9"/>
+          <rect x="6.5" y="30" width="27" height="3"/>
+        </g>
+      </svg>
+      <span>
+        <span class="brand-name">LONSI</span><br>
+        <span class="brand-sub">Construction</span>
+      </span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="ai-planner.html" class="nav-ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:14px;height:14px;vertical-align:middle;margin-right:4px"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 0 2h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1 0-2h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/></svg>
+          AI Planner
+        </a></li>
+        <li><a href="contact.html" class="btn btn-primary nav-cta">Get a Quote</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO: SCROLL FLY-THROUGH ================= -->
+<!-- Scroll scrubs through 5 frames: sketch -> render -> build -> finished -> dusk -->
+<section class="hero" id="hero" aria-label="From sketch to finished home">
+  <div class="hero-sticky">
+    <div class="hero-frames" id="heroFrames">
+      <div class="hero-frame" style="background-image:url('assets/hero-1.jpg')" data-frame="0"></div>
+      <div class="hero-frame" style="background-image:url('assets/hero-2.jpg')" data-frame="1"></div>
+      <div class="hero-frame" style="background-image:url('assets/hero-3.jpg')" data-frame="2"></div>
+      <div class="hero-frame" style="background-image:url('assets/hero-4.jpg')" data-frame="3"></div>
+      <div class="hero-frame" style="background-image:url('assets/hero-5.jpg')" data-frame="4"></div>
+    </div>
+    <div class="hero-scrim"></div>
+
+    <!-- Stage label that changes as you scroll -->
+    <div class="hero-stage" id="heroStage" aria-hidden="true">
+      <span class="hero-stage-num">01</span>
+      <span class="hero-stage-label">The Sketch</span>
+    </div>
+
+    <!-- Headline content -->
+    <div class="hero-content wrap">
+      <span class="eyebrow">Enfield · North London · Est. 20+ Years</span>
+      <h1 class="hero-title">From Sketch<br><span class="hl">to Structure</span></h1>
+      <p class="hero-sub">We turn a first pencil line into a home built to last — classical craftsmanship, modern living, delivered by skilled tradesmen you can trust.</p>
+
+      <!-- Per-frame caption: changes as the scroll flies through each stage -->
+      <div class="hero-caption" id="heroCaption" aria-live="polite">
+        <span class="hero-caption-step">Stage 01</span>
+        <span class="hero-caption-text">It begins with a single pencil line.</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary">Start Your Project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="projects.html" class="btn btn-light">View Our Work</a>
+      </div>
+    </div>
+
+    <!-- Scroll progress rail -->
+    <div class="hero-progress" aria-hidden="true">
+      <div class="hero-progress-fill" id="heroProgress"></div>
+    </div>
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <span>Scroll to build</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- Sentinel: when this reaches the top of the viewport, the hero is done
+     and the nav switches to its solid light style. Robust against GSAP pin timing. -->
+<div id="heroEnd" aria-hidden="true" style="position:relative;height:1px"></div>
+
+<!-- ================= GREEK STORY: sticky image left, content right ================= -->
+<div class="story-wrap">
+  <div class="wrap story-grid">
+    <!-- LEFT: sticky Greek build-story strip -->
+    <aside class="story-media">
+      <div class="story-media-inner">
+        <img src="assets/greek-story.jpg" alt="Illustration of Greek craftsmen drafting plans, building in stone, fitting glass and completing a modern home" loading="lazy" width="900" height="6600">
+        <div class="story-media-cap">
+          <span>From the drawing board to your door</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: all the story content -->
+    <div class="story-content">
+
+<!-- ================= INTRO / STATS ================= -->
+<section class="section story-section">
+  <div class="story-inner">
+    <div class="reveal">
+      <span class="eyebrow">Who We Are</span>
+      <h2 class="intro-title">Builders with two decades of craft behind every wall.</h2>
+    </div>
+    <div class="reveal" data-delay="0.1">
+      <p class="lead">Lonsi Construction is a family-run building company based in Enfield, serving homeowners across North London. From full renovations to ground-up new builds, we bring together experienced tradesmen, honest project management and genuine pride in the work — so the finished home is exactly what was drawn on day one.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-num" data-count="20" data-suffix="+">0</span><span class="stat-label">Years' experience</span></div>
+        <div class="stat"><span class="stat-num" data-count="100" data-suffix="%">0</span><span class="stat-label">Quality tradesmen</span></div>
+        <div class="stat"><span class="stat-num" data-count="6" data-suffix="" data-labeltext="Core services">0</span><span class="stat-label">Core services</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATEMENT (scroll word highlight) ================= -->
+<section class="statement" id="statement">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="statement-text" id="statementText">Every home we build begins the same way — a quiet pencil line on paper. Then, stone by stone, it becomes a place where a family will live, laugh and grow for generations. That is the craft we have honoured for over twenty years.</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES PREVIEW ================= -->
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">What We Build</span>
+      <h2 class="word-reveal">Every stage, under one roof</h2>
+      <p class="lead" style="margin-inline:auto;text-align:center">From the first sketch to the final finish, we handle the whole build so you deal with one trusted team.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="svc-card reveal">
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V9l6-4 6 4v12M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>Extensions</h3>
+        <p>Single & double-storey, side-return and wrap-around extensions that add space and light without losing character.</p>
+      </article>
+      <article class="svc-card reveal" data-delay="0.08">
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
+        </div>
+        <h3>Renovations</h3>
+        <p>Full refurbishments and period-home restorations — rewired, replastered and finished to a modern standard.</p>
+      </article>
+      <article class="svc-card reveal" data-delay="0.16">
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M4 20V8l8-5 8 5v12M12 3v17"/></svg>
+        </div>
+        <h3>Loft Conversions</h3>
+        <p>Turn unused roof space into a bright bedroom, office or suite — dormers, hip-to-gable and Velux conversions.</p>
+      </article>
+      <article class="svc-card reveal">
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M8 4v6"/></svg>
+        </div>
+        <h3>Kitchens & Bathrooms</h3>
+        <p>Bespoke kitchens and spa-style bathrooms, fully fitted with tiling, plumbing and electrics by our own team.</p>
+      </article>
+      <article class="svc-card reveal" data-delay="0.08">
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+        </div>
+        <h3>New Builds</h3>
+        <p>Complete homes built from the ground up — groundworks, structure and finishes, managed end to end.</p>
+      </article>
+      <article class="svc-card reveal" data-delay="0.16">
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2l-2 5 3 1-6 8 2-6-3-1zM4 22h16"/></svg>
+        </div>
+        <h3>General Building</h3>
+        <p>Brickwork, structural work, roofing and repairs — the reliable trades that hold every project together.</p>
+      </article>
+    </div>
+    <div class="section-cta reveal">
+      <a href="services.html" class="btn btn-ghost">Explore all services
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="section why">
+  <div class="wrap why-grid">
+    <div class="why-media reveal mask-reveal">
+      <img src="assets/sec-why.jpg" alt="A finished modern home built by Lonsi Construction" loading="lazy" width="1200" height="800" data-parallax="0.12">
+      <div class="why-badge">
+        <span class="why-badge-num">20+</span>
+        <span>years building<br>North London</span>
+      </div>
+    </div>
+    <div class="why-text">
+      <span class="eyebrow reveal">Why Lonsi</span>
+      <h2 class="reveal" data-delay="0.05">Craftsmanship you can<br>stand inside.</h2>
+      <ul class="why-list">
+        <li class="reveal" data-delay="0.1">
+          <span class="why-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><strong>Skilled, time-served tradesmen.</strong> Over 20 years of hands-on experience across every trade we offer.</div>
+        </li>
+        <li class="reveal" data-delay="0.15">
+          <span class="why-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><strong>One team, start to finish.</strong> From the first drawing to the final coat of paint — no juggling contractors.</div>
+        </li>
+        <li class="reveal" data-delay="0.2">
+          <span class="why-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><strong>Honest quotes, clear timelines.</strong> You'll always know what's happening, what it costs and when it's done.</div>
+        </li>
+        <li class="reveal" data-delay="0.25">
+          <span class="why-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><strong>Local & accountable.</strong> A registered Enfield company you can visit, call and hold to its word.</div>
+        </li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary reveal" data-delay="0.3">Request a free quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section testimonials-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">Client Reviews</span>
+      <h2>What our clients say</h2>
+      <p class="lead" style="margin-inline:auto;text-align:center">Trusted by homeowners across Enfield and North London for over 20 years.</p>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testi-card reveal">
+        <div class="testi-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote class="testi-quote">"Lonsi completely transformed our Victorian terrace. The rear extension and kitchen fit so naturally you'd think they'd always been there. Honest, reliable and no surprises."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">SK</div>
+          <div class="testi-author-info">
+            <strong>Sarah K.</strong>
+            <span>Double-storey extension · Enfield</span>
+          </div>
+        </div>
+      </article>
+      <article class="testi-card reveal" data-delay="0.08">
+        <div class="testi-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote class="testi-quote">"Our loft conversion was done in 10 weeks, on budget, and to an incredibly high standard. The team was tidy, respectful and kept us informed every step of the way. Can't recommend them enough."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div class="testi-author-info">
+            <strong>Mark &amp; Rachel T.</strong>
+            <span>Loft conversion · Barnet</span>
+          </div>
+        </div>
+      </article>
+      <article class="testi-card reveal" data-delay="0.16">
+        <div class="testi-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote class="testi-quote">"We had a full house refurbishment — rewired, replastered, new kitchen and two bathrooms. Lonsi managed everything seamlessly. The attention to period detail in our Edwardian home was exceptional."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">JP</div>
+          <div class="testi-author-info">
+            <strong>James P.</strong>
+            <span>Full renovation · Haringey</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <!-- AI Planner nudge -->
+    <div class="testi-ai-nudge reveal" data-delay="0.2">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 0 2h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1 0-2h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/></svg>
+      </div>
+      <div>
+        <strong>Want to know what your project could cost?</strong>
+        <span>Try our AI Planner for instant budget estimates and timeline guidance.</span>
+      </div>
+      <a href="ai-planner.html" class="btn btn-ghost">Try AI Planner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">How It Works</span>
+      <h2>Sketch to work, in four steps</h2>
+    </div>
+    <ol class="process">
+      <li class="proc reveal">
+        <span class="proc-num">01</span>
+        <h3>Consult & Sketch</h3>
+        <p>We visit, listen and translate your ideas into a clear plan and honest quote.</p>
+      </li>
+      <li class="proc reveal" data-delay="0.08">
+        <span class="proc-num">02</span>
+        <h3>Design & Approve</h3>
+        <p>Drawings, materials and timelines confirmed — you sign off before we lift a tool.</p>
+      </li>
+      <li class="proc reveal" data-delay="0.16">
+        <span class="proc-num">03</span>
+        <h3>Build</h3>
+        <p>Our tradesmen get to work, keeping the site tidy and you updated throughout.</p>
+      </li>
+      <li class="proc reveal" data-delay="0.24">
+        <span class="proc-num">04</span>
+        <h3>Finish & Handover</h3>
+        <p>Snagged, cleaned and finished to standard — we hand back a home you're proud of.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+    </div><!-- /.story-content -->
+  </div><!-- /.story-grid -->
+</div><!-- /.story-wrap -->
+
+<!-- ================= AREAS WE COVER ================= -->
+<section class="section areas-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">Where We Work</span>
+      <h2>North London &amp; surrounding areas</h2>
+      <p class="lead" style="margin-inline:auto;text-align:center">Based in Enfield, we cover the full range of North London boroughs and into Hertfordshire.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-badge reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Enfield</span>
+        <small>Our home base</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.04">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Barnet</span>
+        <small>North London</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.08">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Haringey</span>
+        <small>North London</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.12">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Waltham Forest</span>
+        <small>East London</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.16">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Broxbourne</span>
+        <small>Hertfordshire</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.20">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Hertsmere</span>
+        <small>Hertfordshire</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.24">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Islington</span>
+        <small>Central North London</small>
+      </div>
+      <div class="area-badge reveal" data-delay="0.28">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>East Herts</span>
+        <small>Hertfordshire</small>
+      </div>
+    </div>
+    <p class="areas-note reveal" data-delay="0.3">Not listed? <a href="contact.html">Contact us</a> — we travel for the right project.</p>
+  </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section class="cta-banner">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="wrap cta-inner reveal">
+    <span class="eyebrow center" style="color:var(--stone)">Let's Build</span>
+    <h2>Have a project in mind?</h2>
+    <p>Tell us what you're dreaming of — an extension, a new kitchen, or a whole new home. We'll turn the sketch into something real.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+      <a href="tel:+447949917934" class="btn btn-light">Call +44 7949 917934</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand" href="index.html" style="margin-bottom:18px">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#C2703D"/><g fill="#FBF8F3"><rect x="8.5" y="14" width="3" height="16"/><rect x="18.5" y="14" width="3" height="16"/><rect x="28.5" y="14" width="3" height="16"/><rect x="6" y="10.5" width="28" height="3.2"/><path d="M6 10.5 20 5 34 10.5 Z" opacity=".9"/><rect x="6.5" y="30" width="27" height="3"/></g></svg>
+          <span><span class="brand-name">LONSI</span><br><span class="brand-sub">Construction</span></span>
+        </a>
+        <p style="max-width:40ch">Quality tradesmen with over 20 years of experience, building and renovating homes across Enfield and North London.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:lonsiconstruction@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="projects.html">Projects</a></li><li><a href="ai-planner.html">AI Planner</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+447949917934">+44 7949 917934</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:lonsiconstruction@gmail.com">lonsiconstruction@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>89 Southfield Road,<br>Enfield, EN3 4BU</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">LO<b>N</b>SI</div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Lonsi Construction Ltd · Company No. 10094075</span>
+      <span class="made">Enfield · North London <b>·</b> Built to last</span>
+    </div>
+  </div>
+</footer>
+
+<!-- GSAP for smooth scroll-scrubbed hero (progressive enhancement) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+<script>
+/* ============================================================
+   HERO SCROLL FLY-THROUGH
+   Scrolling scrubs a "camera" through 5 frames of the same villa,
+   from pencil sketch to finished, glowing home. Plays like video,
+   driven by scroll. Falls back gracefully with no GSAP / reduced motion.
+   ============================================================ */
+(function(){
+  const frames = Array.from(document.querySelectorAll('.hero-frame'));
+  const stageNum = document.querySelector('.hero-stage-num');
+  const stageLabel = document.querySelector('.hero-stage-label');
+  const progress = document.getElementById('heroProgress');
+  const hint = document.getElementById('scrollHint');
+  const N = frames.length;
+  const stages = ['The Sketch','The Rendering','The Build','The Finish','Your Home'];
+  // Per-frame captions shown in the hero as you scroll through each stage
+  const captions = [
+    ['Stage 01 · The Sketch',   'It begins with a single pencil line.'],
+    ['Stage 02 · The Design',   'Ideas take shape — form, light and proportion.'],
+    ['Stage 03 · The Build',    'Skilled hands raise it, stone by stone.'],
+    ['Stage 04 · The Finish',   'Every detail refined to the last.'],
+    ['Stage 05 · Your Home',    'A home built to last a lifetime.']
+  ];
+  const capEl   = document.getElementById('heroCaption');
+  const capStep = capEl ? capEl.querySelector('.hero-caption-step') : null;
+  const capText = capEl ? capEl.querySelector('.hero-caption-text') : null;
+  let lastShown = -1;
+  function setCaption(i){
+    if (i === lastShown || !capEl) return;
+    lastShown = i;
+    capEl.classList.remove('cap-in');
+    // reflow then animate in
+    void capEl.offsetWidth;
+    if (capStep) capStep.textContent = captions[i][0];
+    if (capText) capText.textContent = captions[i][1];
+    capEl.classList.add('cap-in');
+  }
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // First frame visible immediately
+  frames.forEach((f,i)=> f.style.opacity = i===0 ? 1 : 0);
+
+  // smootherstep easing for a soft, non-linear crossfade between frames
+  function ease(t){ t = Math.max(0, Math.min(1, t)); return t*t*t*(t*(t*6-15)+10); }
+
+  function setByProgress(p){
+    // p in [0,1] across the whole sequence
+    const pos = p * (N-1);              // 0 .. N-1  (continuous camera position)
+    frames.forEach((f,i)=>{
+      // distance of this frame from the current camera position
+      const d = Math.abs(i - pos);
+      // each frame is fully visible at its own position and fades out within 1 step
+      let o = i <= pos ? 1 : 0;         // earlier frames stay solid underneath (no flashes)
+      if (d < 1){
+        // the incoming next frame rises smoothly over the current one
+        if (i > pos) o = ease(1 - d);
+        else o = 1;
+      }
+      f.style.opacity = o.toFixed(3);
+    });
+    const shown = Math.round(pos);
+    if (stageNum) stageNum.textContent = String(shown+1).padStart(2,'0');
+    if (stageLabel) stageLabel.textContent = stages[shown] || stages[N-1];
+    setCaption(Math.max(0, Math.min(N-1, shown)));
+    if (progress) progress.style.height = (p*100).toFixed(1) + '%';
+    if (hint) hint.style.opacity = p > 0.04 ? 0 : 1;
+  }
+
+  if (reduced || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined'){
+    // Static fallback: show finished home, no pin/scrub
+    frames.forEach((f,i)=> f.style.opacity = i===N-1 ? 1 : 0);
+    if (stageNum) stageNum.textContent = '05';
+    if (stageLabel) stageLabel.textContent = stages[N-1];
+    setCaption(0);
+    if (hint) hint.style.display = 'none';
+    document.getElementById('hero').classList.add('hero-static');
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({
+    trigger:'#hero',
+    start:'top top',
+    end:'+=460%',          // more scroll distance = slower, smoother glide
+    pin:'.hero-sticky',
+    scrub:1.2,             // higher = smoother lag between scroll and frame
+    onUpdate:(self)=> setByProgress(self.progress),
+    onRefresh:(self)=> setByProgress(self.progress)
+  });
+
+  // Fade the headline as you move deep into the sequence
+  gsap.to('.hero-content', {
+    opacity:0, y:-30, ease:'none',
+    scrollTrigger:{ trigger:'#hero', start:'top top', end:'+=180%', scrub:true }
+  });
+
+  window.addEventListener('load', ()=> ScrollTrigger.refresh());
+})();
+</script>
+
+<script>
+/* ============================================================
+   IMMERSIVE HOME ANIMATIONS
+   Counters, parallax, word reveal, magnetic buttons, marquee drift.
+   All guarded by prefers-reduced-motion.
+   ============================================================ */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  /* 1. Animated stat counters */
+  var counters = document.querySelectorAll('.stat-num[data-count]');
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, target = parseFloat(el.dataset.count), suffix = el.dataset.suffix||'';
+      var dur = 1400, t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1,(ts-t0)/dur);
+        var eased = 1-Math.pow(1-p,3);
+        el.textContent = Math.round(target*eased) + suffix;
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      cio.unobserve(el);
+    });
+  },{threshold:0.5});
+  counters.forEach(function(c){ cio.observe(c); });
+
+  /* 2. Parallax on tagged images (scroll-tied, transform only) */
+  var pxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  if (pxEls.length){
+    var ticking = false;
+    function px(){
+      var vh = window.innerHeight;
+      pxEls.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > vh) return;
+        var speed = parseFloat(el.dataset.parallax)||0.1;
+        var centerOffset = (r.top + r.height/2) - vh/2;
+        el.style.transform = 'translate3d(0,'+(-centerOffset*speed).toFixed(1)+'px,0) scale(1.12)';
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(px); ticking=true; } }, {passive:true});
+    window.addEventListener('resize', px, {passive:true});
+    px();
+  }
+
+  /* 3. Word-by-word reveal for elements marked .word-reveal */
+  document.querySelectorAll('.word-reveal').forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function(w){ return '<span class="wr-w"><span>'+w+'</span></span>'; }).join(' ');
+  });
+  var wio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var spans = e.target.querySelectorAll('.wr-w > span');
+      spans.forEach(function(s,i){ s.style.transitionDelay = (i*0.04)+'s'; });
+      e.target.classList.add('wr-in');
+      wio.unobserve(e.target);
+    });
+  },{threshold:0.4});
+  document.querySelectorAll('.word-reveal').forEach(function(el){ wio.observe(el); });
+
+  /* 4. Magnetic buttons — composes with CSS hover transforms */
+  document.querySelectorAll('.btn-primary, .magnetic').forEach(function(btn){
+    var isOver = false;
+    btn.addEventListener('mouseenter', function(){ isOver = true; });
+    btn.addEventListener('mousemove', function(ev){
+      if(!isOver) return;
+      var r = btn.getBoundingClientRect();
+      var mx = ev.clientX - r.left - r.width/2;
+      var my = ev.clientY - r.top - r.height/2;
+      btn.style.transform = 'translate('+(mx*0.13).toFixed(1)+'px,'+(my*0.14 - 3).toFixed(1)+'px) scale(1.02)';
+    });
+    btn.addEventListener('mouseleave', function(){
+      isOver = false;
+      btn.style.transform = '';
+    });
+  });
+
+  /* 5. GSAP-enhanced section motion if available */
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined'){
+    gsap.registerPlugin(ScrollTrigger);
+    // staggered card entrances
+    gsap.utils.toArray('.services-grid .svc-card').forEach(function(card,i){
+      gsap.from(card,{ opacity:0, y:40, duration:.6, ease:'power2.out',
+        scrollTrigger:{ trigger:card, start:'top 88%' }, delay:(i%3)*0.06 });
+    });
+    // process steps slide
+    gsap.utils.toArray('.process .proc').forEach(function(p,i){
+      gsap.from(p,{ opacity:0, y:30, duration:.55, ease:'power2.out',
+        scrollTrigger:{ trigger:p, start:'top 90%' }, delay:i*0.08 });
+    });
+    // marquee drift tied to scroll
+    var mt = document.getElementById('marqueeTrack');
+    if(mt){
+      gsap.to(mt,{ xPercent:-50, ease:'none',
+        scrollTrigger:{ trigger:'.marquee', start:'top bottom', end:'bottom top', scrub:1 } });
+    }
+    // CTA banner parallax
+    gsap.to('.cta-bg',{ yPercent:18, ease:'none',
+      scrollTrigger:{ trigger:'.cta-banner', start:'top bottom', end:'bottom top', scrub:true } });
+  }
+})();
+</script>
+
+<script>
+/* ============================================================
+   STATEMENT: scroll word-highlight + floating embers
+   ============================================================ */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- word highlight --- */
+  var el = document.getElementById('statementText');
+  if (el){
+    // words to accent (terracotta)
+    var accentSet = { 'pencil':1,'line':1,'family':1,'twenty':1,'years.':1,'craft':1 };
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function(w){
+      var clean = w.toLowerCase().replace(/[—,]/g,'');
+      var cls = 'sw' + (accentSet[clean] ? ' accent' : '');
+      return '<span class="'+cls+'">'+w+'</span>';
+    }).join(' ');
+    var spans = Array.prototype.slice.call(el.querySelectorAll('.sw'));
+
+    if (reduced){
+      spans.forEach(function(s){ s.classList.add('lit'); });
+    } else {
+      var lastLit = -1;
+      function onScroll(){
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight;
+        // progress: 0 when text enters lower third, 1 when it exits upper third
+        var start = vh * 0.85, end = vh * 0.25;
+        var p = (start - r.top) / (start - end + r.height*0.4);
+        p = Math.max(0, Math.min(1, p));
+        var target = Math.round(p * spans.length);
+        if (target === lastLit) return;
+        for (var i=0;i<spans.length;i++){ spans[i].classList.toggle('lit', i < target); }
+        lastLit = target;
+      }
+      var ticking=false;
+      window.addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(function(){ onScroll(); ticking=false; }); ticking=true; } }, {passive:true});
+      window.addEventListener('resize', onScroll, {passive:true});
+      onScroll();
+    }
+  }
+
+  /* --- floating embers on the statement canvas --- */
+  var canvas = document.getElementById('embers');
+  if (canvas && !reduced){
+    var ctx = canvas.getContext('2d');
+    var section = canvas.parentElement;
+    var W, H, parts = [];
+    // deterministic-ish pseudo-random (Date/Math.random fine in browser)
+    function rnd(a,b){ return a + Math.random()*(b-a); }
+    function resize(){
+      W = canvas.width = section.offsetWidth;
+      H = canvas.height = section.offsetHeight;
+      var count = Math.min(46, Math.floor(W/34));
+      parts = [];
+      for (var i=0;i<count;i++){
+        parts.push({ x:rnd(0,W), y:rnd(0,H), r:rnd(.6,2.2), s:rnd(.15,.5), a:rnd(.2,.8), tw:rnd(0,Math.PI*2) });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for (var i=0;i<parts.length;i++){
+        var p = parts[i];
+        p.y -= p.s; p.tw += 0.02;
+        p.x += Math.sin(p.tw)*0.25;
+        if (p.y < -6){ p.y = H+6; p.x = rnd(0,W); }
+        var flick = 0.55 + Math.sin(p.tw*1.6)*0.35;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(224,158,90,'+(p.a*flick).toFixed(2)+')';
+        ctx.shadowColor = 'rgba(224,158,90,.7)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    resize();
+    window.addEventListener('resize', resize, {passive:true});
+    // small delay so layout is settled
+    setTimeout(function(){ resize(); draw(); }, 60);
+  }
+})();
+</script>
+
+<style>
+/* ================= PRELOADER ================= */
+.preloader{
+  position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(120% 120% at 50% 35%, #2c2620 0%, #211a13 70%, #17110b 100%);
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.preloader.done{ opacity:0; visibility:hidden; pointer-events:none; }
+.pre-inner{ display:flex; flex-direction:column; align-items:center; gap:20px; padding:24px; }
+.pre-draw{ width:min(300px,72vw); height:auto; }
+/* Draw-on animation: each stroke reveals like a pencil drawing it */
+.pre-strokes .pl{
+  stroke-dasharray:600; stroke-dashoffset:600;
+  animation:draw 2.4s ease forwards;
+}
+.pre-strokes .pl:nth-child(1){ animation-delay:.0s }
+.pre-strokes .pl:nth-child(2){ animation-delay:.25s }
+.pre-strokes .pl:nth-child(3){ animation-delay:.45s }
+.pre-strokes .pl:nth-child(4){ animation-delay:.55s }
+.pre-strokes .pl:nth-child(5){ animation-delay:.7s }
+.pre-strokes .pl:nth-child(6){ animation-delay:.9s }
+.pre-strokes .pl:nth-child(7){ animation-delay:1.05s }
+.pre-strokes .pl:nth-child(8){ animation-delay:1.2s }
+.pre-strokes .pl:nth-child(9){ animation-delay:1.35s }
+.pre-strokes .pl:nth-child(10){ animation-delay:1.5s }
+.pre-strokes .pl-accent{ animation-delay:1.7s; }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+.pre-brand{ display:flex; flex-direction:column; align-items:center; gap:3px; opacity:0; animation:preFade .8s ease 1.6s forwards; }
+.pre-name{ font-family:'Playfair Display', serif; font-weight:700; font-size:1.7rem; letter-spacing:.28em; color:#FBF8F3; padding-left:.28em; }
+.pre-sub{ font-size:.66rem; letter-spacing:.36em; text-transform:uppercase; color:#C2703D; font-weight:600; }
+.pre-status{ font-family:'Playfair Display', serif; font-style:italic; font-size:.9rem; color:rgba(255,255,255,.72); opacity:0; animation:preFade .8s ease 1.8s forwards; }
+.pre-bar{ width:180px; height:2px; background:rgba(255,255,255,.16); border-radius:2px; overflow:hidden; }
+.pre-bar-fill{ display:block; height:100%; width:0; background:#C2703D; transition:width .3s ease; }
+@keyframes preFade{ to{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){
+  .pre-strokes .pl{ stroke-dashoffset:0; animation:none; }
+  .pre-brand,.pre-status{ opacity:1; animation:none; }
+}
+
+/* ================= HERO (page-specific) ================= */
+/* ===== Greek story: sticky image left, content right ===== */
+.story-wrap{ background:var(--marble); }
+.story-grid{
+  display:grid; grid-template-columns:minmax(320px, 460px) 1fr; gap:clamp(32px,5vw,72px);
+  align-items:stretch; padding-block:clamp(48px,7vw,88px);
+}
+.story-media{ position:relative; }
+.story-media-inner{
+  position:relative; height:100%;   /* no frame — blends with page */
+}
+.story-media-inner img{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+.story-media-cap{ display:none; }   /* remove caption box so nothing frames the art */
+.story-media-cap span{ font-family:'Playfair Display', serif; font-style:italic; font-size:1.05rem; }
+
+/* Sections placed inside the right column: strip their full-width chrome */
+.story-content .section,
+.story-content .statement{ padding-block:clamp(36px,5vw,56px); background:transparent !important; }
+.story-content .section:first-child{ padding-top:0; }
+.story-content .section-tint{ background:transparent !important; }
+.story-content .wrap,
+.story-content .story-inner{ max-width:none; padding-inline:0; margin-inline:0; }
+/* stack intro two-col into one within the narrower column */
+.story-content .story-inner{ display:block; }
+.story-content .story-inner > .reveal:first-child{ margin-bottom:20px; }
+.story-content .intro-title{ font-size:clamp(1.6rem,2.6vw,2.2rem); }
+.story-content .stats{ margin-top:28px; }
+/* statement smaller inside column, its own embers canvas */
+.story-content .statement{ border-radius:var(--radius-lg); padding:clamp(36px,4vw,56px) clamp(28px,3vw,44px); margin-block:8px;
+  background:radial-gradient(120% 120% at 50% 0%, #2c2620 0%, #201a13 70%) !important; }
+.story-content .statement .wrap{ max-width:none; }
+.story-content .statement-text{ font-size:clamp(1.25rem,2.2vw,1.7rem); }
+/* services grid: 2 cols inside column */
+.story-content .services-grid{ grid-template-columns:1fr 1fr; }
+.story-content .section-head{ text-align:left; margin-inline:0; }
+.story-content .section-head .eyebrow{ margin-inline:0; }
+.story-content .section-head h2{ text-align:left; }
+.story-content .section-head .lead{ margin-inline:0 !important; text-align:left !important; }
+.story-content .section-cta{ text-align:left; }
+/* why-us: stack (no side image inside column) */
+.story-content .why-grid{ grid-template-columns:1fr; gap:28px; }
+.story-content .why-media{ display:none; } /* the Greek strip is the visual; hide the extra image */
+/* process: 2x2 inside column */
+.story-content .process{ grid-template-columns:1fr 1fr; }
+
+@media (max-width:980px){
+  .story-grid{ grid-template-columns:1fr; align-items:start; }
+  .story-media{ position:relative; top:0; max-width:520px; margin-inline:auto; }
+  .story-media-inner{ height:auto; }
+  .story-media-inner img{ height:auto; object-fit:contain; }
+  .story-content .services-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px){
+  .story-content .services-grid{ grid-template-columns:1fr; }
+  .story-content .process{ grid-template-columns:1fr; }
+}
+
+/* ===== Statement section with scroll word-highlight + embers ===== */
+.statement{
+  position:relative; overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%, #2c2620 0%, #201a13 60%, #17110b 100%);
+  padding:clamp(90px,16vh,180px) 0;
+}
+.statement .embers{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.statement .wrap{ position:relative; z-index:2; max-width:920px; }
+.statement-text{
+  font-family:'Playfair Display', serif; font-weight:500;
+  font-size:clamp(1.5rem,3.6vw,2.9rem); line-height:1.5; text-align:center;
+  color:rgba(255,255,255,.14);           /* dim base */
+}
+.statement-text .sw{ transition:color .3s ease, text-shadow .3s ease; }
+.statement-text .sw.lit{ color:#FBF8F3; }
+.statement-text .sw.accent.lit{ color:var(--terracotta); text-shadow:0 0 26px rgba(194,112,61,.35); }
+
+/* ===== Immersive animation helpers ===== */
+/* Marquee strip */
+.marquee{ overflow:hidden; background:var(--ink); padding:20px 0; border-block:1px solid rgba(255,255,255,.08); }
+.marquee-track{ display:inline-flex; align-items:center; white-space:nowrap; gap:0; will-change:transform; }
+.marquee-track span{ font-family:'Playfair Display', serif; font-size:clamp(1.1rem,2.4vw,1.7rem); color:#F1E9DC; padding:0 22px; letter-spacing:.02em; }
+.marquee-track i{ color:var(--terracotta); font-style:normal; font-size:.9rem; }
+/* If no JS/GSAP, auto-scroll via keyframes */
+html:not(.js-ready) .marquee-track,
+.marquee-track.autoscroll{ animation:marq 26s linear infinite; }
+@keyframes marq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* Image mask reveal (clip-path wipe) */
+.mask-reveal{ overflow:hidden; }
+.mask-reveal img{ clip-path:inset(0 0 100% 0); transition:clip-path 1s cubic-bezier(.7,0,.2,1); }
+.mask-reveal.in img{ clip-path:inset(0 0 0 0); }
+.why-media img[data-parallax]{ transform:scale(1.12); } /* room for parallax travel */
+
+/* Word-by-word reveal */
+.word-reveal .wr-w{ display:inline-block; overflow:hidden; vertical-align:top; }
+.word-reveal .wr-w > span{ display:inline-block; transform:translateY(105%); transition:transform .6s cubic-bezier(.5,0,.2,1); }
+.word-reveal.wr-in .wr-w > span{ transform:translateY(0); }
+
+/* Magnetic / smooth transform buttons */
+.btn-primary{ transition:transform .25s var(--ease-out), background .28s var(--ease-out), box-shadow .28s; }
+
+.hero{ height:560vh; position:relative; } /* tall = scroll room for the pin */
+.hero-static{ height:100vh; }
+.hero-sticky{
+  position:sticky; top:0; height:100vh; min-height:100dvh;
+  overflow:hidden; display:flex; align-items:center;
+  background:#241c14;
+}
+.hero-frames{ position:absolute; inset:0; }
+.hero-frame{
+  position:absolute; inset:0;
+  background-size:cover;            /* 16:9 images fill the screen edge-to-edge */
+  background-position:center;
+  background-repeat:no-repeat;
+  will-change:opacity;
+}
+.hero-scrim{
+  position:absolute; inset:0; z-index:3;
+  background:linear-gradient(180deg, rgba(20,16,12,.5) 0%, rgba(20,16,12,.3) 40%, rgba(20,16,12,.55) 100%),
+             linear-gradient(90deg, rgba(20,16,12,.82) 0%, rgba(20,16,12,.55) 32%, rgba(20,16,12,.12) 62%, transparent 100%);
+}
+.hero-content{ position:relative; z-index:5; color:var(--white); max-width:var(--maxw); }
+.hero-title{
+  color:var(--white); font-size:clamp(2.2rem,5.4vw,4rem); line-height:1.06;
+  font-weight:700; letter-spacing:-.015em;
+  margin:14px 0 16px; text-shadow:0 4px 30px rgba(0,0,0,.35);
+}
+.hero-title .hl{ color:var(--terracotta); font-style:italic; font-weight:500; }
+.hero .eyebrow{ color:#F0E6D6; font-size:.72rem; }
+.hero .eyebrow::before{ background:var(--terracotta); }
+.hero-sub{
+  color:rgba(255,255,255,.9); font-size:clamp(.95rem,1.4vw,1.08rem);
+  max-width:46ch; margin-bottom:20px; text-shadow:0 2px 14px rgba(0,0,0,.4);
+}
+/* Per-frame caption */
+.hero-caption{
+  display:flex; flex-direction:column; gap:4px; margin-bottom:26px;
+  padding-left:16px; border-left:2px solid var(--terracotta); min-height:44px;
+}
+.hero-caption-step{
+  font-family:'Playfair Display', serif; font-size:.72rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--terracotta); font-weight:600;
+}
+.hero-caption-text{
+  font-size:clamp(.98rem,1.6vw,1.15rem); color:#fff; font-style:italic;
+  font-family:'Playfair Display', serif; text-shadow:0 2px 12px rgba(0,0,0,.4);
+}
+.hero-caption.cap-in .hero-caption-step,
+.hero-caption.cap-in .hero-caption-text{ animation:capRise .5s var(--ease-out) both; }
+.hero-caption.cap-in .hero-caption-text{ animation-delay:.05s; }
+@keyframes capRise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+.hero-stage{ z-index:5;
+  position:absolute; top:calc(var(--nav-h) + 26px); right:32px; z-index:3;
+  text-align:right; color:var(--white); display:flex; flex-direction:column; align-items:flex-end;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+.hero-stage-num{ font-family:'Playfair Display', serif; font-size:2.4rem; font-weight:700; color:var(--terracotta); line-height:1; }
+.hero-stage-label{ font-family:'Playfair Display', serif; letter-spacing:.24em; text-transform:uppercase; font-size:.72rem; margin-top:6px; }
+
+.hero-progress{ z-index:5;
+  position:absolute; right:30px; top:50%; transform:translateY(-50%); z-index:3;
+  width:3px; height:180px; background:rgba(255,255,255,.25); border-radius:3px; overflow:hidden;
+}
+.hero-progress-fill{ position:absolute; top:0; left:0; right:0; height:0; background:var(--terracotta); }
+
+.scroll-hint{ z-index:5;
+  position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--white); font-family:'Playfair Display', serif; letter-spacing:.2em; text-transform:uppercase; font-size:.68rem;
+  transition:opacity .4s; text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.scroll-hint svg{ width:20px; height:20px; animation:bob 1.8s ease-in-out infinite; }
+@keyframes bob{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(6px)} }
+
+/* ================= INTRO ================= */
+.intro-grid{ display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:start; }
+.intro-title{ font-size:clamp(1.7rem,3.4vw,2.6rem); }
+.stats{ display:flex; gap:40px; margin-top:36px; flex-wrap:wrap; }
+.stat{ display:flex; flex-direction:column; }
+.stat-num{ font-family:'Playfair Display', serif; font-size:2rem; color:var(--terracotta); font-weight:700; line-height:1; }
+.stat-label{ font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-ink); margin-top:8px; }
+
+/* ================= SECTION HEADS ================= */
+.section-head{ text-align:center; max-width:680px; margin:0 auto clamp(40px,6vw,64px); }
+.section-head .eyebrow{ margin-bottom:16px; }
+.section-head h2{ font-size:clamp(1.8rem,4vw,2.8rem); margin-bottom:16px; }
+
+/* ================= SERVICES GRID ================= */
+.services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.svc-card{
+  background:var(--white); border:1px solid var(--sand); border-radius:var(--radius-lg);
+  padding:36px 30px; transition:transform .35s var(--ease-out), box-shadow .35s, border-color .35s;
+}
+.svc-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--stone); }
+.svc-icon{
+  width:56px; height:56px; border-radius:var(--radius); background:var(--travertine);
+  display:flex; align-items:center; justify-content:center; margin-bottom:22px; color:var(--terracotta);
+  transition:background .3s, color .3s;
+}
+.svc-card:hover .svc-icon{ background:var(--terracotta); color:var(--white); }
+.svc-icon svg{ width:28px; height:28px; }
+.svc-card h3{ font-size:1.25rem; margin-bottom:10px; }
+.svc-card p{ color:var(--muted-ink); font-size:.98rem; }
+.section-cta{ text-align:center; margin-top:48px; }
+
+/* ================= WHY ================= */
+.why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.why-media{ position:relative; }
+.why-media img{ border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); width:100%; height:100%; object-fit:cover; }
+.why-badge{
+  position:absolute; bottom:-24px; right:-16px; background:var(--terracotta); color:var(--white);
+  padding:22px 26px; border-radius:var(--radius-lg); box-shadow:var(--shadow-md);
+  display:flex; align-items:center; gap:14px; max-width:230px;
+}
+.why-badge-num{ font-family:'Playfair Display', serif; font-size:2.6rem; font-weight:700; line-height:1; }
+.why-badge span:last-child{ font-size:.82rem; letter-spacing:.04em; line-height:1.35; }
+.why-text h2{ font-size:clamp(1.8rem,3.6vw,2.6rem); margin:14px 0 26px; }
+.why-list{ list-style:none; display:flex; flex-direction:column; gap:20px; margin-bottom:34px; }
+.why-list li{ display:flex; gap:16px; align-items:flex-start; }
+.why-check{
+  width:30px; height:30px; flex:none; border-radius:50%; background:var(--travertine);
+  color:var(--terracotta); display:flex; align-items:center; justify-content:center; margin-top:2px;
+}
+.why-check svg{ width:16px; height:16px; }
+.why-list strong{ color:var(--ink); font-weight:600; }
+.why-list div{ color:var(--muted-ink); }
+
+/* ================= PROCESS ================= */
+.process{ list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; counter-reset:p; }
+.proc{ position:relative; padding-top:20px; border-top:2px solid var(--sand); }
+.proc-num{ font-family:'Playfair Display', serif; font-size:1rem; letter-spacing:.2em; color:var(--terracotta); font-weight:700; }
+.proc h3{ font-size:1.2rem; margin:12px 0 8px; }
+.proc p{ color:var(--muted-ink); font-size:.95rem; }
+
+/* ================= CTA BANNER ================= */
+.cta-banner{
+  position:relative; padding:clamp(84px,12vw,148px) 0; text-align:center; color:var(--white); overflow:hidden;
+  background:radial-gradient(120% 130% at 50% -10%, #3a3025 0%, #241c14 55%, #17110b 100%);
+}
+/* Designed pattern background (no photo): blueprint grid + warm glow */
+.cta-bg{
+  position:absolute; inset:0; opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(rgba(194,112,61,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(194,112,61,.07) 1px, transparent 1px);
+  background-size:110px 110px, 110px 110px, 22px 22px, 22px 22px;
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 50%, #000 30%, transparent 88%);
+          mask-image:radial-gradient(120% 100% at 50% 50%, #000 30%, transparent 88%);
+}
+.cta-banner::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(60% 80% at 50% 40%, rgba(194,112,61,.12), transparent 70%),
+    radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(15,11,7,.5) 100%);
+}
+.cta-inner{ position:relative; z-index:2; max-width:640px; }
+.cta-inner h2{ color:var(--white); font-size:clamp(2rem,5vw,3.2rem); margin:16px 0 16px; }
+.cta-inner p{ color:rgba(255,255,255,.85); margin-bottom:32px; font-size:1.1rem; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:900px){
+  .intro-grid{ grid-template-columns:1fr; gap:32px; }
+  .services-grid{ grid-template-columns:1fr 1fr; }
+  .why-grid{ grid-template-columns:1fr; gap:40px; }
+  .why-badge{ right:16px; bottom:-20px; }
+  .process{ grid-template-columns:1fr 1fr; gap:28px; }
+}
+@media (max-width:768px){
+  .hero{ height:520vh; }
+  .hero-progress{ display:none; }
+  .hero-stage{ right:20px; top:calc(var(--nav-h) + 16px); }
+  .hero-stage-num{ font-size:1.8rem; }
+}
+@media (max-width:540px){
+  .services-grid{ grid-template-columns:1fr; }
+  .process{ grid-template-columns:1fr; }
+  .stats{ gap:28px; }
+  .hero-actions .btn{ flex:1 1 auto; justify-content:center; }
+}
+</style>
+</body>
+</html>
