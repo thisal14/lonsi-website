@@ -10,6 +10,44 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" as="image" href="assets/hero-1.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C2703D'/%3E%3Cg fill='%23FBF8F3'%3E%3Crect x='7' y='11' width='2.6' height='13'/%3E%3Crect x='14.7' y='11' width='2.6' height='13'/%3E%3Crect x='22.4' y='11' width='2.6' height='13'/%3E%3Crect x='5' y='8.5' width='22' height='2.6'/%3E%3Crect x='5.5' y='24' width='21' height='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Critical Preloader Styles: must load in head to prevent FOUC wireframe flash */
+.preloader{
+  position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(120% 120% at 50% 35%, #2c2620 0%, #211a13 70%, #17110b 100%);
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.preloader.done{ opacity:0; visibility:hidden; pointer-events:none; }
+.pre-inner{ display:flex; flex-direction:column; align-items:center; gap:20px; padding:24px; }
+.pre-draw{ width:min(300px,72vw); height:auto; }
+.pre-strokes .pl{
+  stroke-dasharray:600; stroke-dashoffset:600;
+  animation:draw 2.4s ease forwards;
+}
+.pre-strokes .pl:nth-child(1){ animation-delay:.0s }
+.pre-strokes .pl:nth-child(2){ animation-delay:.25s }
+.pre-strokes .pl:nth-child(3){ animation-delay:.45s }
+.pre-strokes .pl:nth-child(4){ animation-delay:.55s }
+.pre-strokes .pl:nth-child(5){ animation-delay:.7s }
+.pre-strokes .pl:nth-child(6){ animation-delay:.9s }
+.pre-strokes .pl:nth-child(7){ animation-delay:1.05s }
+.pre-strokes .pl:nth-child(8){ animation-delay:1.2s }
+.pre-strokes .pl:nth-child(9){ animation-delay:1.35s }
+.pre-strokes .pl:nth-child(10){ animation-delay:1.5s }
+.pre-strokes .pl-accent{ animation-delay:1.7s; }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+.pre-brand{ display:flex; flex-direction:column; align-items:center; gap:3px; opacity:0; animation:preFade .8s ease 1.6s forwards; }
+.pre-name{ font-family:'Playfair Display', serif; font-weight:700; font-size:1.7rem; letter-spacing:.28em; color:#FBF8F3; padding-left:.28em; }
+.pre-sub{ font-size:.66rem; letter-spacing:.36em; text-transform:uppercase; color:#C2703D; font-weight:600; }
+.pre-status{ font-family:'Playfair Display', serif; font-style:italic; font-size:.9rem; color:rgba(255,255,255,.72); opacity:0; animation:preFade .8s ease 1.8s forwards; }
+.pre-bar{ width:180px; height:2px; background:rgba(255,255,255,.16); border-radius:2px; overflow:hidden; }
+.pre-bar-fill{ display:block; height:100%; width:0; background:#C2703D; transition:width .3s ease; }
+@keyframes preFade{ to{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){
+  .pre-strokes .pl{ stroke-dashoffset:0; animation:none; }
+  .pre-brand,.pre-status{ opacity:1; animation:none; }
+}
+</style>
 </head>
 <body>
 
@@ -841,44 +879,6 @@
 </script>
 
 <style>
-/* ================= PRELOADER ================= */
-.preloader{
-  position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
-  background:radial-gradient(120% 120% at 50% 35%, #2c2620 0%, #211a13 70%, #17110b 100%);
-  transition:opacity .7s ease, visibility .7s ease;
-}
-.preloader.done{ opacity:0; visibility:hidden; pointer-events:none; }
-.pre-inner{ display:flex; flex-direction:column; align-items:center; gap:20px; padding:24px; }
-.pre-draw{ width:min(300px,72vw); height:auto; }
-/* Draw-on animation: each stroke reveals like a pencil drawing it */
-.pre-strokes .pl{
-  stroke-dasharray:600; stroke-dashoffset:600;
-  animation:draw 2.4s ease forwards;
-}
-.pre-strokes .pl:nth-child(1){ animation-delay:.0s }
-.pre-strokes .pl:nth-child(2){ animation-delay:.25s }
-.pre-strokes .pl:nth-child(3){ animation-delay:.45s }
-.pre-strokes .pl:nth-child(4){ animation-delay:.55s }
-.pre-strokes .pl:nth-child(5){ animation-delay:.7s }
-.pre-strokes .pl:nth-child(6){ animation-delay:.9s }
-.pre-strokes .pl:nth-child(7){ animation-delay:1.05s }
-.pre-strokes .pl:nth-child(8){ animation-delay:1.2s }
-.pre-strokes .pl:nth-child(9){ animation-delay:1.35s }
-.pre-strokes .pl:nth-child(10){ animation-delay:1.5s }
-.pre-strokes .pl-accent{ animation-delay:1.7s; }
-@keyframes draw{ to{ stroke-dashoffset:0; } }
-.pre-brand{ display:flex; flex-direction:column; align-items:center; gap:3px; opacity:0; animation:preFade .8s ease 1.6s forwards; }
-.pre-name{ font-family:'Playfair Display', serif; font-weight:700; font-size:1.7rem; letter-spacing:.28em; color:#FBF8F3; padding-left:.28em; }
-.pre-sub{ font-size:.66rem; letter-spacing:.36em; text-transform:uppercase; color:#C2703D; font-weight:600; }
-.pre-status{ font-family:'Playfair Display', serif; font-style:italic; font-size:.9rem; color:rgba(255,255,255,.72); opacity:0; animation:preFade .8s ease 1.8s forwards; }
-.pre-bar{ width:180px; height:2px; background:rgba(255,255,255,.16); border-radius:2px; overflow:hidden; }
-.pre-bar-fill{ display:block; height:100%; width:0; background:#C2703D; transition:width .3s ease; }
-@keyframes preFade{ to{ opacity:1; } }
-@media (prefers-reduced-motion:reduce){
-  .pre-strokes .pl{ stroke-dashoffset:0; animation:none; }
-  .pre-brand,.pre-status{ opacity:1; animation:none; }
-}
-
 /* ================= HERO (page-specific) ================= */
 /* ===== Greek story: sticky image left, content right ===== */
 .story-wrap{ background:var(--marble); }
