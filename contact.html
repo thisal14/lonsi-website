@@ -220,6 +220,22 @@
     if(success){ success.hidden = false; }
   });
 
+  // Pre-fill from URL parameters (e.g. from AI Planner & Cost Estimator)
+  const urlParams = new URLSearchParams(window.location.search);
+  const svcParam = urlParams.get('service');
+  const msgParam = urlParams.get('message');
+  if(svcParam && form.elements.service){
+    for(let i=0; i<form.elements.service.options.length; i++){
+      if(form.elements.service.options[i].text.toLowerCase().includes(svcParam.toLowerCase())){
+        form.elements.service.selectedIndex = i;
+        break;
+      }
+    }
+  }
+  if(msgParam && form.elements.message){
+    form.elements.message.value = msgParam;
+  }
+
   // Clear error on input
   ['name','phone','email','message'].forEach(n=>{
     form.querySelector('#'+n)?.addEventListener('input', ()=> setErr(n,''));

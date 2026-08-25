@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Construction Planner — Lonsi Construction | Smart Build Assistant</title>
-<meta name="description" content="Lonsi Construction's AI-powered build planner. Instantly plan your extension, loft conversion or new build — get budgets, timelines and expert guidance in seconds.">
+<title>AI Construction Planner &amp; Project Calculator — Lonsi Construction</title>
+<meta name="description" content="Calculate instant project costs, timelines and stage-by-stage plans for your extension, loft conversion, new build or renovation in North London with Lonsi Construction.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -62,102 +62,432 @@
   <div class="wrap planner-hero-content">
     <div class="ai-badge">
       <span class="ai-badge-dot"></span>
-      <span>Lonsi AI · Demo Mode</span>
+      <span>Lonsi Intelligent Build Suite · 2026</span>
     </div>
-    <h1 class="planner-title">Your Personal<br><span class="planner-title-hl">Build Planner</span></h1>
-    <p class="planner-subtitle">Tell me about your project — I'll help you plan your extension, loft conversion or new build with budgets, timelines and expert guidance.</p>
+    <h1 class="planner-title">Smart Construction<br><span class="planner-title-hl">Planner &amp; Estimator</span></h1>
+    <p class="planner-subtitle">Configure your project visually to calculate budgets and construction milestones in seconds, or chat with our 24/7 AI Build Assistant.</p>
+
+    <!-- Mode Switcher Tabs -->
+    <div class="planner-mode-tabs" role="tablist">
+      <button class="pm-tab active" id="tabCalculator" role="tab" aria-selected="true" aria-controls="viewCalculator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h4M15 16h2"/></svg>
+        <span>Visual Cost &amp; Timeline Calculator</span>
+        <span class="pm-tag">Interactive</span>
+      </button>
+      <button class="pm-tab" id="tabChat" role="tab" aria-selected="false" aria-controls="viewChat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 0 2h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1 0-2h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/></svg>
+        <span>AI Build Assistant</span>
+        <span class="pm-tag">Chat</span>
+      </button>
+    </div>
   </div>
 </section>
 
-<!-- ================= CHAT INTERFACE ================= -->
+<!-- ================= MAIN PLANNER SECTION ================= -->
 <section class="planner-section">
-  <div class="wrap planner-wrap">
+  <div class="wrap">
 
-    <!-- Sidebar: quick stats & info -->
-    <aside class="planner-sidebar">
-      <div class="ps-card">
-        <div class="ps-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V9l6-4 6 4v12M9 21v-6h6v6"/></svg>
+    <!-- ================= VIEW 1: VISUAL CALCULATOR ================= -->
+    <div class="calc-view" id="viewCalculator" role="tabpanel" aria-labelledby="tabCalculator">
+      <div class="calc-grid">
+
+        <!-- LEFT: Configuration Controls -->
+        <div class="calc-controls">
+
+          <!-- Step 1: Project Type -->
+          <div class="calc-card">
+            <div class="calc-step-header">
+              <span class="calc-step-num">01</span>
+              <div>
+                <h3>Select Your Build Type</h3>
+                <p>Choose the core category for your property project</p>
+              </div>
+            </div>
+            <div class="calc-type-grid" id="typeSelector">
+              <button class="calc-type-card active" data-type="extension" data-name="Home Extension" data-base="1450" data-timebase="12" data-min="25" data-max="120" data-default="40">
+                <div class="ctc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M6 21V9l6-4 6 4v12M9 21v-6h6v6"/></svg>
+                </div>
+                <div class="ctc-body">
+                  <h4>Home Extension</h4>
+                  <span>Rear, side-return or wrap-around</span>
+                  <small class="ctc-meta">From ~£1,450/m² · 10–16 wks</small>
+                </div>
+              </button>
+
+              <button class="calc-type-card" data-type="loft" data-name="Loft Conversion" data-base="1250" data-timebase="10" data-min="20" data-max="80" data-default="35">
+                <div class="ctc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V8l8-5 8 5v12M12 3v17"/></svg>
+                </div>
+                <div class="ctc-body">
+                  <h4>Loft Conversion</h4>
+                  <span>Dormer, hip-to-gable or Velux</span>
+                  <small class="ctc-meta">From ~£1,250/m² · 8–14 wks</small>
+                </div>
+              </button>
+
+              <button class="calc-type-card" data-type="newbuild" data-name="Ground-Up New Build" data-base="2200" data-timebase="38" data-min="100" data-max="350" data-default="160">
+                <div class="ctc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+                </div>
+                <div class="ctc-body">
+                  <h4>New Build Villa</h4>
+                  <span>Complete bespoke turnkey build</span>
+                  <small class="ctc-meta">From ~£2,200/m² · 36–52 wks</small>
+                </div>
+              </button>
+
+              <button class="calc-type-card" data-type="renovation" data-name="Period Renovation" data-base="950" data-timebase="14" data-min="50" data-max="250" data-default="110">
+                <div class="ctc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
+                </div>
+                <div class="ctc-body">
+                  <h4>Full Renovation</h4>
+                  <span>Period restoration &amp; refit</span>
+                  <small class="ctc-meta">From ~£950/m² · 12–20 wks</small>
+                </div>
+              </button>
+
+              <button class="calc-type-card" data-type="kitchen_bath" data-name="Kitchen &amp; Bath Suite" data-base="1600" data-timebase="4" data-min="15" data-max="60" data-default="28">
+                <div class="ctc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M8 4v6"/></svg>
+                </div>
+                <div class="ctc-body">
+                  <h4>Kitchen &amp; Bathrooms</h4>
+                  <span>Bespoke joinery, tiling &amp; suites</span>
+                  <small class="ctc-meta">From ~£1,600/m² · 3–6 wks</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Scale & Floor Dimensions -->
+          <div class="calc-card">
+            <div class="calc-step-header">
+              <span class="calc-step-num">02</span>
+              <div>
+                <h3>Floor Area &amp; Scale</h3>
+                <p>Adjust the estimated project footprint</p>
+              </div>
+            </div>
+
+            <div class="calc-slider-box">
+              <div class="calc-slider-labels">
+                <span>Estimated Area:</span>
+                <span class="calc-slider-val"><strong id="areaDisplay">40</strong> <small>m²</small> <em id="areaSqFtDisplay">(~430 sq ft)</em></span>
+              </div>
+              <input type="range" id="areaSlider" class="custom-slider" min="15" max="120" value="40" step="5" aria-label="Floor Area in Square Meters">
+              <div class="calc-slider-ticks">
+                <span id="sliderMinLabel">15 m²</span>
+                <span id="sliderMidLabel">Mid Size</span>
+                <span id="sliderMaxLabel">120 m²</span>
+              </div>
+            </div>
+
+            <div class="calc-storeys-box">
+              <label class="calc-label">Storey Configuration:</label>
+              <div class="calc-btn-group" id="storeyGroup">
+                <button type="button" class="cbg-btn active" data-mult="1.0" data-timemult="1.0">Single Storey</button>
+                <button type="button" class="cbg-btn" data-mult="1.55" data-timemult="1.35">Double Storey (+55% Area)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Finish & Specification Level -->
+          <div class="calc-card">
+            <div class="calc-step-header">
+              <span class="calc-step-num">03</span>
+              <div>
+                <h3>Specification &amp; Materials Quality</h3>
+                <p>Choose your architectural finish standard</p>
+              </div>
+            </div>
+
+            <div class="calc-finish-grid" id="finishSelector">
+              <button class="calc-finish-card" data-mult="1.0" data-name="Standard Craft">
+                <div class="cfc-badge">Standard</div>
+                <h4>High-Quality Craft</h4>
+                <p>Clean modern plastered finishes, standard double glazing, quality timber and certified plumbing/electrics.</p>
+              </button>
+
+              <button class="calc-finish-card active" data-mult="1.26" data-name="Architectural Premium">
+                <div class="cfc-badge cfc-badge-rec">Most Popular</div>
+                <h4>Architectural Premium</h4>
+                <p>Slimline aluminium sliding/Crittall doors, engineered oak parquet, quartz stone tops and recessed ambient LED strips.</p>
+              </button>
+
+              <button class="calc-finish-card" data-mult="1.58" data-name="Ultra-Luxury Bespoke">
+                <div class="cfc-badge cfc-badge-lux">Ultra-Luxury</div>
+                <h4>Bespoke Classical-Modern</h4>
+                <p>Reconstituted limestone masonry, Calacatta waterfall marble, smart underfloor HVAC, bespoke fluted oak cabinetry.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Optional Add-on Packages -->
+          <div class="calc-card">
+            <div class="calc-step-header">
+              <span class="calc-step-num">04</span>
+              <div>
+                <h3>Turnkey Professional Add-Ons</h3>
+                <p>Select optional end-to-end management services</p>
+              </div>
+            </div>
+
+            <div class="calc-addons-list">
+              <label class="calc-addon-item">
+                <input type="checkbox" id="addonPlanning" data-cost="2800" data-weeks="3" checked>
+                <span class="cai-box"></span>
+                <span class="cai-info">
+                  <strong>Architectural Drawings &amp; Council Planning Submission</strong>
+                  <small>Full CAD drawings, structural survey and council liaison</small>
+                </span>
+                <span class="cai-price">+£2,800</span>
+              </label>
+
+              <label class="calc-addon-item">
+                <input type="checkbox" id="addonStructural" data-cost="1600" data-weeks="1" checked>
+                <span class="cai-box"></span>
+                <span class="cai-info">
+                  <strong>Structural Engineering Calculations &amp; Building Control Sign-Off</strong>
+                  <small>Full structural engineer calcs, steel beam design &amp; staged sign-offs</small>
+                </span>
+                <span class="cai-price">+£1,600</span>
+              </label>
+
+              <label class="calc-addon-item">
+                <input type="checkbox" id="addonUnderfloor" data-cost="3900" data-weeks="1">
+                <span class="cai-box"></span>
+                <span class="cai-info">
+                  <strong>Smart Multi-Zone Wet Underfloor Heating</strong>
+                  <small>High-efficiency screed system with individual room thermostats</small>
+                </span>
+                <span class="cai-price">+£3,900</span>
+              </label>
+
+              <label class="calc-addon-item">
+                <input type="checkbox" id="addonPatio" data-cost="4800" data-weeks="2">
+                <span class="cai-box"></span>
+                <span class="cai-info">
+                  <strong>Integrated Garden Patio &amp; Exterior Stone Landscaping</strong>
+                  <small>Seamless flush threshold porcelain stone paving into the garden</small>
+                </span>
+                <span class="cai-price">+£4,800</span>
+              </label>
+            </div>
+          </div>
+
         </div>
-        <h4>Extensions</h4>
-        <p>Single/double storey from £35k</p>
-        <div class="ps-bar"><span style="width:72%"></span></div>
-        <small>Most popular service</small>
+
+        <!-- RIGHT: Real-Time Dynamic Summary Panel -->
+        <aside class="calc-summary-panel">
+          <div class="calc-summary-card">
+
+            <div class="csc-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Live Estimate Calculation</span>
+            </div>
+
+            <!-- Price Output -->
+            <div class="csc-price-block">
+              <span class="csc-price-sub">Estimated Investment Range:</span>
+              <div class="csc-price-main">
+                <span class="csc-curr">£</span>
+                <span class="csc-val" id="priceMinDisplay">58,000</span>
+                <span class="csc-dash">–</span>
+                <span class="csc-curr">£</span>
+                <span class="csc-val" id="priceMaxDisplay">74,500</span>
+              </div>
+              <span class="csc-vat-note">*Indicative guide for North London builds (materials + labour + project management)</span>
+            </div>
+
+            <!-- Summary Specs Grid -->
+            <div class="csc-specs-grid">
+              <div class="csc-spec-item">
+                <span class="csc-spec-lbl">Project</span>
+                <strong id="specProject">Home Extension</strong>
+              </div>
+              <div class="csc-spec-item">
+                <span class="csc-spec-lbl">Scale</span>
+                <strong id="specArea">40 m² · Single Storey</strong>
+              </div>
+              <div class="csc-spec-item">
+                <span class="csc-spec-lbl">Standard</span>
+                <strong id="specFinish">Architectural Premium</strong>
+              </div>
+              <div class="csc-spec-item">
+                <span class="csc-spec-lbl">Duration</span>
+                <strong id="specDuration">12 – 16 Weeks</strong>
+              </div>
+            </div>
+
+            <!-- Timeline Tracker -->
+            <div class="csc-timeline-block">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Estimated Project Timeline: <strong id="timelineWeeks">12–16 Wks Total</strong>
+              </h4>
+
+              <div class="csc-timeline-stages">
+                <div class="csc-stage">
+                  <div class="csc-stage-head">
+                    <span>Stage 01 · Planning &amp; Design</span>
+                    <strong id="stage1Time">3–5 Wks</strong>
+                  </div>
+                  <div class="csc-bar"><span style="width:25%"></span></div>
+                </div>
+                <div class="csc-stage">
+                  <div class="csc-stage-head">
+                    <span>Stage 02 · Groundworks &amp; Structural Shell</span>
+                    <strong id="stage2Time">5–7 Wks</strong>
+                  </div>
+                  <div class="csc-bar"><span style="width:45%"></span></div>
+                </div>
+                <div class="csc-stage">
+                  <div class="csc-stage-head">
+                    <span>Stage 03 · Internal Fitout &amp; Finishes</span>
+                    <strong id="stage3Time">4–5 Wks</strong>
+                  </div>
+                  <div class="csc-bar"><span style="width:30%"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cost Distribution Bar -->
+            <div class="csc-distrib-block">
+              <span class="csc-distrib-lbl">Typical Cost Distribution:</span>
+              <div class="csc-distrib-bar">
+                <span class="cdb-mat" style="width:44%" title="Structural & Materials (44%)"></span>
+                <span class="cdb-lab" style="width:36%" title="Skilled Craftsmen & Trades (36%)"></span>
+                <span class="cdb-pm" style="width:12%" title="Project Management (12%)"></span>
+                <span class="cdb-cert" style="width:8%" title="Certification & Snagging (8%)"></span>
+              </div>
+              <div class="csc-distrib-legend">
+                <span><i style="background:#C2703D"></i> Materials (44%)</span>
+                <span><i style="background:#E08D52"></i> Trades (36%)</span>
+                <span><i style="background:#8A6D3B"></i> Mgmt (12%)</span>
+                <span><i style="background:#6E7355"></i> Sign-off (8%)</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="csc-actions">
+              <button type="button" class="btn btn-primary" id="btnBookFromPlan" style="width:100%;justify-content:center">
+                Lock In Plan &amp; Request Site Visit
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+
+              <button type="button" class="btn btn-ghost" id="btnAskAIWithPlan" style="width:100%;justify-content:center;color:var(--white);border-color:rgba(255,255,255,.2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--terracotta)"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 0 2h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1 0-2h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/></svg>
+                Discuss this Plan with AI Assistant
+              </button>
+
+              <button type="button" class="csc-copy-btn" id="btnCopySummary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Summary to Clipboard</span>
+              </button>
+            </div>
+
+            <div id="copyToast" class="copy-toast" aria-live="polite">✓ Estimate summary copied to clipboard!</div>
+
+          </div>
+        </aside>
+
       </div>
-      <div class="ps-card">
-        <div class="ps-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M4 20V8l8-5 8 5v12M12 3v17"/></svg>
+    </div>
+
+    <!-- ================= VIEW 2: AI CHAT ASSISTANT ================= -->
+    <div class="chat-view" id="viewChat" role="tabpanel" aria-labelledby="tabChat" style="display:none">
+      <div class="planner-wrap">
+
+        <!-- Sidebar: quick stats & info -->
+        <aside class="planner-sidebar">
+          <div class="ps-card">
+            <div class="ps-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V9l6-4 6 4v12M9 21v-6h6v6"/></svg>
+            </div>
+            <h4>Extensions</h4>
+            <p>Single/double storey from £35k</p>
+            <div class="ps-bar"><span style="width:72%"></span></div>
+            <small>Most popular service</small>
+          </div>
+          <div class="ps-card">
+            <div class="ps-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M4 20V8l8-5 8 5v12M12 3v17"/></svg>
+            </div>
+            <h4>Loft Conversions</h4>
+            <p>Dormer &amp; Velux from £28k</p>
+            <div class="ps-bar"><span style="width:58%"></span></div>
+            <small>High ROI project</small>
+          </div>
+          <div class="ps-card">
+            <div class="ps-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+            </div>
+            <h4>New Builds</h4>
+            <p>Full homes from £180k</p>
+            <div class="ps-bar"><span style="width:40%"></span></div>
+            <small>Full project management</small>
+          </div>
+
+          <div class="ps-trust">
+            <div class="ps-trust-row">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>5.0</span>
+            </div>
+            <p>Rated by 40+ homeowners across North London</p>
+          </div>
+
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px">
+            Book a Real Consultation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </aside>
+
+        <!-- Main chat panel -->
+        <div class="planner-chat">
+          <div class="chat-header">
+            <div class="chat-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 0 2h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1 0-2h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/></svg>
+            </div>
+            <div>
+              <div class="chat-name">Lonsi Build Assistant</div>
+              <div class="chat-status"><span class="status-dot"></span> Online · Powered by Lonsi AI</div>
+            </div>
+            <button class="chat-clear" id="chatClear" title="Start new conversation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              New chat
+            </button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <!-- Initial greeting injected by JS -->
+          </div>
+
+          <!-- Suggestion chips -->
+          <div class="chat-chips" id="chatChips">
+            <button class="chip" data-query="How much does a single storey extension cost?">💰 Extension costs</button>
+            <button class="chip" data-query="How long does a loft conversion take?">⏱ Loft timeline</button>
+            <button class="chip" data-query="Do I need planning permission for an extension?">📋 Planning permission</button>
+            <button class="chip" data-query="What's the difference between a dormer and a Velux loft conversion?">🏠 Dormer vs Velux</button>
+            <button class="chip" data-query="How much does a new build house cost?">🏗 New build budget</button>
+            <button class="chip" data-query="How do I start my building project with Lonsi?">🚀 Get started</button>
+          </div>
+
+          <form class="chat-input-row" id="chatForm" autocomplete="off">
+            <input type="text" id="chatInput" placeholder="Ask about extensions, loft conversions, budgets, planning…" maxlength="200" aria-label="Type your question">
+            <button type="submit" id="chatSend" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            </button>
+          </form>
+          <p class="chat-disclaimer">This is a demo assistant — all guidance is illustrative. For an accurate quote, <a href="contact.html">contact our team directly</a>.</p>
         </div>
-        <h4>Loft Conversions</h4>
-        <p>Dormer & Velux from £28k</p>
-        <div class="ps-bar"><span style="width:58%"></span></div>
-        <small>High ROI project</small>
-      </div>
-      <div class="ps-card">
-        <div class="ps-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
-        </div>
-        <h4>New Builds</h4>
-        <p>Full homes from £180k</p>
-        <div class="ps-bar"><span style="width:40%"></span></div>
-        <small>Full project management</small>
-      </div>
 
-      <div class="ps-trust">
-        <div class="ps-trust-row">
-          <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor" style="color:#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <span>5.0</span>
-        </div>
-        <p>Rated by 40+ homeowners across North London</p>
       </div>
-
-      <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px">
-        Book a Real Consultation
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </aside>
-
-    <!-- Main chat panel -->
-    <div class="planner-chat">
-      <div class="chat-header">
-        <div class="chat-avatar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 0 2h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1 0-2h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/></svg>
-        </div>
-        <div>
-          <div class="chat-name">Lonsi Build Assistant</div>
-          <div class="chat-status"><span class="status-dot"></span> Online · Powered by Lonsi AI</div>
-        </div>
-        <button class="chat-clear" id="chatClear" title="Start new conversation">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          New chat
-        </button>
-      </div>
-
-      <div class="chat-messages" id="chatMessages">
-        <!-- Initial greeting injected by JS -->
-      </div>
-
-      <!-- Suggestion chips -->
-      <div class="chat-chips" id="chatChips">
-        <button class="chip" data-query="How much does a single storey extension cost?">💰 Extension costs</button>
-        <button class="chip" data-query="How long does a loft conversion take?">⏱ Loft timeline</button>
-        <button class="chip" data-query="Do I need planning permission for an extension?">📋 Planning permission</button>
-        <button class="chip" data-query="What's the difference between a dormer and a Velux loft conversion?">🏠 Dormer vs Velux</button>
-        <button class="chip" data-query="How much does a new build house cost?">🏗 New build budget</button>
-        <button class="chip" data-query="How do I start my building project with Lonsi?">🚀 Get started</button>
-      </div>
-
-      <form class="chat-input-row" id="chatForm" autocomplete="off">
-        <input type="text" id="chatInput" placeholder="Ask about extensions, loft conversions, budgets, planning…" maxlength="200" aria-label="Type your question">
-        <button type="submit" id="chatSend" aria-label="Send message">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
-        </button>
-      </form>
-      <p class="chat-disclaimer">This is a demo assistant — all guidance is illustrative. For an accurate quote, <a href="contact.html">contact our team directly</a>.</p>
     </div>
 
   </div>
@@ -167,37 +497,37 @@
 <section class="section section-tint">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow center">Why Use the AI Planner</span>
-      <h2>Plan smarter, build better</h2>
+      <span class="eyebrow center">Why Plan with Lonsi</span>
+      <h2>Clarity before construction starts</h2>
     </div>
     <div class="ai-features">
       <div class="ai-feat reveal">
         <div class="ai-feat-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
         </div>
-        <h4>Instant Answers</h4>
-        <p>Get budget estimates, timelines and planning guidance in seconds — no waiting for a callback.</p>
+        <h4>Instant Accuracy</h4>
+        <p>Get data-driven cost ranges and realistic stage durations calibrated against current North London build rates.</p>
       </div>
       <div class="ai-feat reveal" data-delay="0.08">
         <div class="ai-feat-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h4>20+ Years of Knowledge</h4>
-        <p>Every answer is built on Lonsi's real-world experience across hundreds of North London projects.</p>
+        <h4>20+ Years of Craft</h4>
+        <p>Every calculation is backed by two decades of hands-on building experience in Enfield and surrounding boroughs.</p>
       </div>
       <div class="ai-feat reveal" data-delay="0.16">
         <div class="ai-feat-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
-        <h4>Human Follow-Up</h4>
-        <p>After the chat, our team is just a call or click away to turn your plan into a real quote.</p>
+        <h4>One Accountable Team</h4>
+        <p>From architectural drawings to foundations and handover, we manage the entire programme under one roof.</p>
       </div>
       <div class="ai-feat reveal" data-delay="0.24">
         <div class="ai-feat-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
-        <h4>Available 24/7</h4>
-        <p>Plan at midnight, at the weekend, whenever inspiration strikes — the assistant never sleeps.</p>
+        <h4>Transparent Fixed Pricing</h4>
+        <p>Receive detailed, itemised sign-off before work begins — no hidden extras, no mid-build surprises.</p>
       </div>
     </div>
   </div>
@@ -248,17 +578,235 @@
 
 <script src="main.js"></script>
 
+<!-- CALCULATOR & CHAT SCRIPT -->
 <script>
-/* ============================================================
-   LONSI AI PLANNER — hardcoded demo chat engine
-   All responses are pre-scripted to simulate an AI assistant.
-   No external API calls. Typing animation included.
-   ============================================================ */
 (function(){
+  /* ============================================================
+     TAB SWITCHING LOGIC (Calculator vs Chat)
+     ============================================================ */
+  var tabCalc = document.getElementById('tabCalculator');
+  var tabChat = document.getElementById('tabChat');
+  var viewCalc = document.getElementById('viewCalculator');
+  var viewChat = document.getElementById('viewChat');
 
-  /* ---- Scripted response database ---- */
+  function switchTab(target){
+    if(target === 'chat'){
+      tabCalc.classList.remove('active');
+      tabCalc.setAttribute('aria-selected', 'false');
+      tabChat.classList.add('active');
+      tabChat.setAttribute('aria-selected', 'true');
+      viewCalc.style.display = 'none';
+      viewChat.style.display = 'block';
+    } else {
+      tabChat.classList.remove('active');
+      tabChat.setAttribute('aria-selected', 'false');
+      tabCalc.classList.add('active');
+      tabCalc.setAttribute('aria-selected', 'true');
+      viewChat.style.display = 'none';
+      viewCalc.style.display = 'block';
+    }
+  }
+
+  tabCalc.addEventListener('click', function(){ switchTab('calc'); });
+  tabChat.addEventListener('click', function(){ switchTab('chat'); });
+
+  /* ============================================================
+     VISUAL ESTIMATOR LOGIC
+     ============================================================ */
+  var state = {
+    type: 'extension',
+    typeName: 'Home Extension',
+    baseRate: 1450,
+    timeBase: 12,
+    area: 40,
+    storeyMult: 1.0,
+    storeyTimeMult: 1.0,
+    storeyText: 'Single Storey',
+    finishMult: 1.26,
+    finishName: 'Architectural Premium',
+    addons: {
+      planning: { active: true, cost: 2800, weeks: 3 },
+      structural: { active: true, cost: 1600, weeks: 1 },
+      underfloor: { active: false, cost: 3900, weeks: 1 },
+      patio: { active: false, cost: 4800, weeks: 2 }
+    }
+  };
+
+  // DOM Elements
+  var typeCards = document.querySelectorAll('.calc-type-card');
+  var areaSlider = document.getElementById('areaSlider');
+  var areaDisplay = document.getElementById('areaDisplay');
+  var areaSqFtDisplay = document.getElementById('areaSqFtDisplay');
+  var sliderMinLabel = document.getElementById('sliderMinLabel');
+  var sliderMaxLabel = document.getElementById('sliderMaxLabel');
+  var storeyButtons = document.querySelectorAll('#storeyGroup .cbg-btn');
+  var finishCards = document.querySelectorAll('.calc-finish-card');
+  var addonPlanning = document.getElementById('addonPlanning');
+  var addonStructural = document.getElementById('addonStructural');
+  var addonUnderfloor = document.getElementById('addonUnderfloor');
+  var addonPatio = document.getElementById('addonPatio');
+
+  // Summary Elements
+  var priceMinEl = document.getElementById('priceMinDisplay');
+  var priceMaxEl = document.getElementById('priceMaxDisplay');
+  var specProjectEl = document.getElementById('specProject');
+  var specAreaEl = document.getElementById('specArea');
+  var specFinishEl = document.getElementById('specFinish');
+  var specDurationEl = document.getElementById('specDuration');
+  var timelineWeeksEl = document.getElementById('timelineWeeks');
+  var stage1TimeEl = document.getElementById('stage1Time');
+  var stage2TimeEl = document.getElementById('stage2Time');
+  var stage3TimeEl = document.getElementById('stage3Time');
+  var copyToast = document.getElementById('copyToast');
+
+  function formatMoney(num){
+    return Math.round(num).toLocaleString('en-GB');
+  }
+
+  function calculate(){
+    // Base build cost = Area * BaseRate * StoreyMult * FinishMult
+    var coreCost = state.area * state.baseRate * state.storeyMult * state.finishMult;
+
+    // Addons cost
+    var addonCost = 0;
+    var addonWeeks = 0;
+    if(addonPlanning.checked){ addonCost += 2800; addonWeeks += 2; }
+    if(addonStructural.checked){ addonCost += 1600; addonWeeks += 1; }
+    if(addonUnderfloor.checked){ addonCost += 3900; addonWeeks += 1; }
+    if(addonPatio.checked){ addonCost += 4800; addonWeeks += 1; }
+
+    var totalMin = (coreCost * 0.92) + addonCost;
+    var totalMax = (coreCost * 1.15) + addonCost;
+
+    // Timelines
+    var totalWeeksMin = Math.round((state.timeBase * state.storeyTimeMult * (state.area / 40) * 0.75) + addonWeeks);
+    var totalWeeksMax = Math.round(totalWeeksMin * 1.35 + 2);
+    totalWeeksMin = Math.max(3, totalWeeksMin);
+    totalWeeksMax = Math.max(totalWeeksMin + 2, totalWeeksMax);
+
+    var s1 = Math.max(2, Math.round(totalWeeksMin * 0.25));
+    var s2 = Math.max(3, Math.round(totalWeeksMin * 0.45));
+    var s3 = Math.max(2, totalWeeksMin - s1 - s2);
+
+    // Update UI
+    priceMinEl.textContent = formatMoney(totalMin);
+    priceMaxEl.textContent = formatMoney(totalMax);
+
+    specProjectEl.textContent = state.typeName;
+    specAreaEl.textContent = state.area + ' m² · ' + state.storeyText;
+    specFinishEl.textContent = state.finishName;
+    specDurationEl.textContent = totalWeeksMin + ' – ' + totalWeeksMax + ' Weeks';
+    timelineWeeksEl.textContent = totalWeeksMin + '–' + totalWeeksMax + ' Wks Total';
+
+    stage1TimeEl.textContent = s1 + '–' + (s1+2) + ' Wks';
+    stage2TimeEl.textContent = s2 + '–' + (s2+3) + ' Wks';
+    stage3TimeEl.textContent = s3 + '–' + (s3+2) + ' Wks';
+  }
+
+  // Type selection
+  typeCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      typeCards.forEach(function(c){ c.classList.remove('active'); });
+      card.classList.add('active');
+      state.type = card.dataset.type;
+      state.typeName = card.dataset.name;
+      state.baseRate = parseFloat(card.dataset.base);
+      state.timeBase = parseFloat(card.dataset.timebase);
+
+      var min = parseInt(card.dataset.min);
+      var max = parseInt(card.dataset.max);
+      var def = parseInt(card.dataset.default);
+
+      areaSlider.min = min;
+      areaSlider.max = max;
+      areaSlider.value = def;
+      sliderMinLabel.textContent = min + ' m²';
+      sliderMaxLabel.textContent = max + ' m²';
+      state.area = def;
+      areaDisplay.textContent = def;
+      areaSqFtDisplay.textContent = '(~' + Math.round(def * 10.764) + ' sq ft)';
+
+      calculate();
+    });
+  });
+
+  // Slider change
+  areaSlider.addEventListener('input', function(){
+    state.area = parseInt(areaSlider.value);
+    areaDisplay.textContent = state.area;
+    areaSqFtDisplay.textContent = '(~' + Math.round(state.area * 10.764) + ' sq ft)';
+    calculate();
+  });
+
+  // Storeys change
+  storeyButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      storeyButtons.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      state.storeyMult = parseFloat(btn.dataset.mult);
+      state.storeyTimeMult = parseFloat(btn.dataset.timemult);
+      state.storeyText = btn.textContent.split('(')[0].trim();
+      calculate();
+    });
+  });
+
+  // Finish change
+  finishCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      finishCards.forEach(function(c){ c.classList.remove('active'); });
+      card.classList.add('active');
+      state.finishMult = parseFloat(card.dataset.mult);
+      state.finishName = card.dataset.name;
+      calculate();
+    });
+  });
+
+  // Addons change
+  [addonPlanning, addonStructural, addonUnderfloor, addonPatio].forEach(function(el){
+    el.addEventListener('change', calculate);
+  });
+
+  // Initial calculation run
+  calculate();
+
+  // Book Consultation with Pre-Filled URL
+  document.getElementById('btnBookFromPlan').addEventListener('click', function(){
+    var summary = encodeURIComponent('I configured an estimate for a ' + state.area + 'm² ' + state.typeName + ' (' + state.storeyText + ') with ' + state.finishName + ' specification. Estimated budget: £' + priceMinEl.textContent + ' - £' + priceMaxEl.textContent + '.');
+    window.location.href = 'contact.html?service=' + encodeURIComponent(state.typeName) + '&message=' + summary;
+  });
+
+  // Discuss with AI Chat
+  document.getElementById('btnAskAIWithPlan').addEventListener('click', function(){
+    switchTab('chat');
+    var query = 'I just calculated an estimate for a ' + state.area + 'm² ' + state.typeName + ' (' + state.storeyText + ') at ' + state.finishName + ' standard (£' + priceMinEl.textContent + '–£' + priceMaxEl.textContent + '). What planning requirements, structural milestones and timelines should I prepare for?';
+    var input = document.getElementById('chatInput');
+    if(input){
+      input.value = query;
+      document.getElementById('chatForm').dispatchEvent(new Event('submit'));
+    }
+  });
+
+  // Copy Summary to Clipboard
+  document.getElementById('btnCopySummary').addEventListener('click', function(){
+    var text = '--- LONSI CONSTRUCTION ESTIMATE SUMMARY ---\n' +
+      'Project: ' + state.typeName + ' (' + state.storeyText + ')\n' +
+      'Floor Area: ' + state.area + ' m² (~' + Math.round(state.area * 10.764) + ' sq ft)\n' +
+      'Specification: ' + state.finishName + '\n' +
+      'Estimated Budget: £' + priceMinEl.textContent + ' – £' + priceMaxEl.textContent + '\n' +
+      'Estimated Build Timeline: ' + specDurationEl.textContent + '\n' +
+      'Prepared by Lonsi Construction Ltd (Enfield, North London)\n' +
+      'Web: https://lonsiconstruction.co.uk · Tel: +44 7949 917934';
+
+    navigator.clipboard.writeText(text).then(function(){
+      copyToast.classList.add('show');
+      setTimeout(function(){ copyToast.classList.remove('show'); }, 3200);
+    });
+  });
+
+  /* ============================================================
+     AI CHAT ENGINE
+     ============================================================ */
   var responses = [
-
     { pattern:/extension|single.?stor|double.?stor|rear|side.?return|wrap/i,
       reply: `Great question! Extensions are our most popular service. Here's a quick breakdown:\n\n**Single-storey extension** — typically £35,000–£65,000 depending on size and finish. Most take 10–16 weeks on site.\n\n**Double-storey extension** — £65,000–£120,000+. Adds significant space and usually fantastic ROI when you sell.\n\n**Side-return infill** — popular in Victorian terraces, from £40,000–£75,000.\n\nAll figures include materials, labour and site management — but not planning fees or architect drawings. Want me to estimate a specific size?` },
 
@@ -278,7 +826,7 @@
       reply: `Here's a realistic timeline guide for the most common projects:\n\n| Project | On-site Duration |\n|---|---|\n| Single-storey extension | 10–16 weeks |\n| Double-storey extension | 16–24 weeks |\n| Loft conversion | 8–14 weeks |\n| Kitchen / bathroom | 2–4 weeks |\n| Full renovation | 12–24 weeks |\n| New build | 12–24 months |\n\nThis is construction time only — add 4–12 weeks for design, planning and procurement beforehand.\n\nWe provide a detailed programme before starting, so you always know what's happening week by week.` },
 
     { pattern:/cost|price|budget|expensive|cheap|afford|how.?much/i,
-      reply: `Here's a quick cost guide for common projects in North London (2025 figures):\n\n🏠 **Single-storey extension** — £35k–£65k\n🏠 **Double-storey extension** — £65k–£120k\n🏠 **Loft conversion** — £28k–£75k\n🧱 **Full renovation** — £600–£1,200/m²\n🍳 **Kitchen** — £12k–£40k installed\n🛁 **Bathroom** — £6.5k–£20k\n🏗 **New build** — £2,000–£3,500/m²\n\nAll prices depend heavily on size, materials and specification. We always provide a detailed, itemised quote before starting — no surprises.\n\nTell me about your specific project and I'll give you a more tailored estimate.` },
+      reply: `Here's a quick cost guide for common projects in North London (2025/2026 figures):\n\n🏠 **Single-storey extension** — £35k–£65k\n🏠 **Double-storey extension** — £65k–£120k\n🏠 **Loft conversion** — £28k–£75k\n🧱 **Full renovation** — £600–£1,200/m²\n🍳 **Kitchen** — £12k–£40k installed\n🛁 **Bathroom** — £6.5k–£20k\n🏗 **New build** — £2,000–£3,500/m²\n\nAll prices depend heavily on size, materials and specification. We always provide a detailed, itemised quote before starting — no surprises.\n\nTell me about your specific project and I'll give you a more tailored estimate.` },
 
     { pattern:/start|begin|get.?going|next.?step|how.?do.?i|process|quote/i,
       reply: `Getting started with Lonsi is simple — here's how it works:\n\n**Step 1 · Free Consultation** — We visit your property, listen to your ideas and assess what's possible. No charge, no obligation.\n\n**Step 2 · Design & Quote** — We produce drawings, select materials and give you a detailed, itemised quote. You approve everything before we lift a tool.\n\n**Step 3 · Build** — Our tradesmen get to work. Weekly updates, tidy site, no nasty surprises.\n\n**Step 4 · Handover** — Snagged, cleaned and finished to standard. We walk you through every room.\n\nReady to take the first step? <a href="contact.html" style="color:#C2703D;text-decoration:underline">Book your free consultation →</a>` },
@@ -293,20 +841,17 @@
       reply: `We take quality and accountability seriously:\n\n✅ **Fully insured** — public liability and employer's liability\n✅ **Company No. 10094075** — registered in England & Wales\n✅ **20+ years** of experience — established Enfield business\n✅ **Workmanship guarantee** — any snagging is addressed promptly after handover\n\nWe also provide written contracts with detailed specifications, so everything is clear from day one.` },
 
     { pattern:/hello|hi|hey|good.?morning|good.?afternoon|start|help/i,
-      reply: `Hello! I'm the Lonsi Build Assistant. I'm here to help you plan your building project — from budget estimates and timelines to planning permission guidance.\n\nWhat are you thinking of building? You can ask me about:\n• 🏠 Extensions (single, double-storey, side-return)\n• 🏠 Loft conversions (dormer, Velux, hip-to-gable)\n• 🏗 New builds\n• 🍳 Kitchens & bathrooms\n• 📋 Planning permission\n• 💰 Costs & budgets` },
-
+      reply: `Hello! I'm the Lonsi Build Assistant. I'm here to help you plan your building project — from budget estimates and timelines to planning permission guidance.\n\nWhat are you thinking of building? You can ask me about:\n• 🏠 Extensions (single, double-storey, side-return)\n• 🏠 Loft conversions (dormer, Velux, hip-to-gable)\n• 🏗 New builds\n• 🍳 Kitchens & bathrooms\n• 📋 Planning permission\n• 💰 Costs & budgets` }
   ];
 
   var defaultReply = `That's a great question — let me point you in the right direction.\n\nAs a specialist North London builder with 20+ years of experience, Lonsi Construction handles:\n\n• Extensions & side returns\n• Loft conversions\n• New builds\n• Full renovations\n• Kitchens & bathrooms\n• General building & structural work\n\nCould you tell me a bit more about your project? I can then give you a more specific answer about costs, timelines or planning requirements.`;
 
-  /* ---- DOM refs ---- */
   var msgContainer = document.getElementById('chatMessages');
   var form         = document.getElementById('chatForm');
   var input        = document.getElementById('chatInput');
   var chipsEl      = document.getElementById('chatChips');
   var clearBtn     = document.getElementById('chatClear');
 
-  /* ---- Helpers ---- */
   function scrollBottom(){
     msgContainer.scrollTop = msgContainer.scrollHeight;
   }
@@ -367,27 +912,21 @@
     }, delay);
   }
 
-  /* ---- Chips ---- */
   chipsEl.querySelectorAll('.chip').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      send(btn.dataset.query);
-    });
+    btn.addEventListener('click', function(){ send(btn.dataset.query); });
   });
 
-  /* ---- Form submit ---- */
   form.addEventListener('submit', function(e){
     e.preventDefault();
     send(input.value.trim());
   });
 
-  /* ---- Clear ---- */
   clearBtn.addEventListener('click', function(){
     msgContainer.innerHTML = '';
     chipsEl.style.display = 'flex';
     init();
   });
 
-  /* ---- Init greeting ---- */
   function init(){
     setTimeout(function(){
       addMessage('ai', 'Hello! 👋 I\'m the **Lonsi Build Assistant** — your AI-powered planning guide.\n\nTell me about your project and I\'ll help with budgets, timelines and planning guidance. What are you looking to build?', true);
@@ -400,35 +939,20 @@
 </script>
 
 <style>
-/* =============== PLANNER PAGE =============== */
-body.planner-page{ background:#141010; }
+/* =============== PLANNER PAGE STYLING =============== */
+body.planner-page{ background:#141010; color:#EBD9C4; }
 
-/* Nav override for dark page */
-.planner-page .nav:not(.scrolled){ background:rgba(20,16,12,.7); backdrop-filter:blur(14px); border-bottom-color:rgba(255,255,255,.08); }
+.planner-page .nav:not(.scrolled){ background:rgba(20,16,12,.8); backdrop-filter:blur(14px); border-bottom-color:rgba(255,255,255,.08); }
 .planner-page .nav.scrolled{ background:rgba(20,16,12,.96); }
-
-/* AI Planner nav link */
-.nav-ai{
-  display:inline-flex; align-items:center; gap:4px;
-  color:var(--terracotta) !important;
-  background:rgba(194,112,61,.12); border-radius:30px;
-  padding:6px 14px !important; border:1px solid rgba(194,112,61,.3);
-  font-size:.8rem !important; transition:background .25s, border-color .25s !important;
-}
-.nav-ai:hover, .nav-ai.active{ background:rgba(194,112,61,.22) !important; border-color:rgba(194,112,61,.55) !important; }
-.nav-ai::after{ display:none !important; }
-
-/* Dark nav links on planner page */
 .planner-page .nav:not(.scrolled) .brand-name{ color:var(--white); }
 .planner-page .nav:not(.scrolled) .nav-links a:not(.nav-ai):not(.btn){ color:rgba(255,255,255,.82); }
 .planner-page .nav:not(.scrolled) .nav-toggle span{ background:var(--white); }
 
-/* ---- Hero ---- */
+/* Hero */
 .planner-hero{
   position:relative; overflow:hidden;
-  padding:calc(var(--nav-h) + 72px) 0 72px;
-  background:#0e0b08;
-  min-height:340px; display:flex; align-items:center;
+  padding:calc(var(--nav-h) + 64px) 0 54px;
+  background:#0e0b08; min-height:360px; display:flex; align-items:center;
 }
 .planner-hero-bg{ position:absolute; inset:0; pointer-events:none; }
 .ph-grid{
@@ -444,7 +968,6 @@ body.planner-page{ background:#141010; }
 .ph-orb-1{ width:500px; height:500px; background:radial-gradient(circle, rgba(194,112,61,.6), transparent 70%); top:-180px; left:-100px; }
 .ph-orb-2{ width:400px; height:400px; background:radial-gradient(circle, rgba(100,80,180,.4), transparent 70%); top:-60px; right:-60px; }
 .ph-orb-3{ width:300px; height:300px; background:radial-gradient(circle, rgba(194,112,61,.3), transparent 70%); bottom:-60px; left:40%; }
-
 .planner-hero-content{ position:relative; z-index:2; text-align:center; }
 
 .ai-badge{
@@ -452,7 +975,7 @@ body.planner-page{ background:#141010; }
   background:rgba(194,112,61,.15); border:1px solid rgba(194,112,61,.35);
   color:var(--terracotta); padding:7px 18px; border-radius:30px;
   font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
 .ai-badge-dot{
   width:8px; height:8px; background:var(--terracotta); border-radius:50%;
@@ -463,199 +986,249 @@ body.planner-page{ background:#141010; }
 
 .planner-title{
   font-family:'Playfair Display', serif;
-  font-size:clamp(2.4rem,5vw,4rem); font-weight:700; line-height:1.08;
-  color:var(--white); letter-spacing:-.015em; margin-bottom:18px;
+  font-size:clamp(2.4rem,5vw,3.8rem); font-weight:700; line-height:1.1;
+  color:var(--white); letter-spacing:-.015em; margin-bottom:14px;
 }
 .planner-title-hl{
   background:linear-gradient(135deg, #E8945A 0%, #C2703D 50%, #F0B07A 100%);
   -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  background-clip:text;
-  font-style:italic; font-weight:500;
+  background-clip:text; font-style:italic; font-weight:500;
 }
-.planner-subtitle{ color:rgba(255,255,255,.72); font-size:clamp(1rem,1.6vw,1.15rem); max-width:52ch; margin:0 auto; }
+.planner-subtitle{ color:rgba(255,255,255,.72); font-size:clamp(1rem,1.5vw,1.12rem); max-width:56ch; margin:0 auto 28px; }
 
-/* ---- Planner layout ---- */
-.planner-section{ padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,100px); background:#111; }
-.planner-wrap{ display:grid; grid-template-columns:300px 1fr; gap:28px; align-items:start; }
-
-/* ---- Sidebar ---- */
-.planner-sidebar{ display:flex; flex-direction:column; gap:16px; }
-.ps-card{
-  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09);
-  border-radius:var(--radius-lg); padding:22px 20px;
-  transition:border-color .3s, background .3s;
+/* Mode Tabs */
+.planner-mode-tabs{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+  padding:6px; border-radius:40px; box-shadow:0 10px 30px rgba(0,0,0,.4);
 }
-.ps-card:hover{ background:rgba(255,255,255,.07); border-color:rgba(194,112,61,.3); }
-.ps-icon{
-  width:42px; height:42px; background:rgba(194,112,61,.15); border-radius:8px;
-  display:flex; align-items:center; justify-content:center; color:var(--terracotta);
+.pm-tab{
+  display:inline-flex; align-items:center; gap:9px;
+  background:transparent; border:none; color:rgba(255,255,255,.7);
+  padding:11px 22px; border-radius:30px; cursor:pointer;
+  font-family:'Inter', sans-serif; font-size:.86rem; font-weight:500;
+  transition:all .28s var(--ease-out);
+}
+.pm-tab svg{ width:17px; height:17px; }
+.pm-tag{
+  font-size:.68rem; text-transform:uppercase; letter-spacing:.08em;
+  padding:3px 8px; border-radius:12px; background:rgba(255,255,255,.1); color:rgba(255,255,255,.8);
+}
+.pm-tab:hover{ color:var(--white); background:rgba(255,255,255,.08); }
+.pm-tab.active{
+  background:linear-gradient(135deg, #D4804A, #C2703D);
+  color:var(--white); box-shadow:0 4px 18px rgba(194,112,61,.35);
+}
+.pm-tab.active .pm-tag{ background:rgba(0,0,0,.25); color:#fff; }
+
+/* Section & Layout */
+.planner-section{ padding:clamp(36px,5vw,64px) 0 clamp(60px,8vw,100px); background:#110e0c; }
+.calc-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:32px; align-items:start; }
+.calc-controls{ display:flex; flex-direction:column; gap:24px; }
+
+/* Calc Card Common */
+.calc-card{
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.09);
+  border-radius:16px; padding:28px; transition:border-color .3s;
+}
+.calc-card:hover{ border-color:rgba(194,112,61,.28); }
+.calc-step-header{ display:flex; gap:16px; align-items:flex-start; margin-bottom:20px; }
+.calc-step-num{
+  width:36px; height:36px; border-radius:50%; background:rgba(194,112,61,.18);
+  border:1px solid rgba(194,112,61,.4); color:var(--terracotta);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display', serif; font-weight:700; font-size:.92rem; flex:none;
+}
+.calc-step-header h3{ color:var(--white); font-size:1.2rem; margin-bottom:4px; }
+.calc-step-header p{ color:rgba(255,255,255,.55); font-size:.86rem; }
+
+/* Step 1: Type cards */
+.calc-type-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.calc-type-card{
+  display:flex; gap:14px; align-items:flex-start; text-align:left;
+  background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:16px; cursor:pointer;
+  transition:all .25s var(--ease-out);
+}
+.calc-type-card:hover{ background:rgba(255,255,255,.08); border-color:rgba(194,112,61,.35); transform:translateY(-2px); }
+.calc-type-card.active{
+  background:linear-gradient(135deg, rgba(194,112,61,.18), rgba(194,112,61,.08));
+  border-color:var(--terracotta); box-shadow:0 0 0 1px var(--terracotta);
+}
+.ctc-icon{
+  width:40px; height:40px; border-radius:8px; background:rgba(255,255,255,.08);
+  color:var(--terracotta); display:flex; align-items:center; justify-content:center; flex:none;
+}
+.calc-type-card.active .ctc-icon{ background:var(--terracotta); color:#fff; }
+.ctc-icon svg{ width:22px; height:22px; }
+.ctc-body h4{ color:var(--white); font-size:.98rem; margin-bottom:2px; }
+.ctc-body span{ display:block; color:rgba(255,255,255,.6); font-size:.78rem; margin-bottom:4px; }
+.ctc-meta{ color:var(--terracotta); font-weight:600; font-size:.75rem; letter-spacing:.02em; }
+
+/* Step 2: Slider */
+.calc-slider-box{
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:22px; margin-bottom:18px;
+}
+.calc-slider-labels{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+.calc-slider-labels span:first-child{ color:rgba(255,255,255,.7); font-size:.9rem; font-weight:500; }
+.calc-slider-val strong{ font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--terracotta); font-weight:700; line-height:1; }
+.calc-slider-val small{ font-size:1rem; color:var(--white); margin-left:2px; }
+.calc-slider-val em{ font-style:normal; font-size:.82rem; color:rgba(255,255,255,.45); margin-left:8px; }
+
+.custom-slider{
+  -webkit-appearance:none; appearance:none; width:100%; height:8px;
+  border-radius:4px; background:rgba(255,255,255,.14); outline:none; cursor:pointer;
+}
+.custom-slider::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%;
+  background:var(--terracotta); box-shadow:0 0 12px rgba(194,112,61,.7); cursor:grab; border:2px solid #fff;
+  transition:transform .2s;
+}
+.custom-slider::-webkit-slider-thumb:hover{ transform:scale(1.15); }
+.calc-slider-ticks{ display:flex; justify-content:space-between; margin-top:8px; font-size:.75rem; color:rgba(255,255,255,.4); }
+
+.calc-storeys-box{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.calc-label{ color:rgba(255,255,255,.75); font-size:.88rem; font-weight:500; }
+.calc-btn-group{ display:flex; gap:8px; }
+.cbg-btn{
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.75); border-radius:8px; padding:9px 16px;
+  font-size:.82rem; cursor:pointer; transition:all .2s;
+}
+.cbg-btn:hover{ color:#fff; background:rgba(255,255,255,.1); }
+.cbg-btn.active{ background:var(--terracotta); border-color:var(--terracotta); color:#fff; }
+
+/* Step 3: Finish options */
+.calc-finish-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.calc-finish-card{
+  position:relative; text-align:left;
+  background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:20px 16px; cursor:pointer; transition:all .25s;
+}
+.calc-finish-card:hover{ background:rgba(255,255,255,.08); border-color:rgba(194,112,61,.35); transform:translateY(-2px); }
+.calc-finish-card.active{
+  background:linear-gradient(135deg, rgba(194,112,61,.18), rgba(194,112,61,.08));
+  border-color:var(--terracotta); box-shadow:0 0 0 1px var(--terracotta);
+}
+.cfc-badge{
+  font-size:.65rem; text-transform:uppercase; letter-spacing:.08em; font-weight:600;
+  display:inline-block; padding:3px 8px; border-radius:20px; background:rgba(255,255,255,.1);
+  color:rgba(255,255,255,.7); margin-bottom:10px;
+}
+.cfc-badge-rec{ background:rgba(194,112,61,.25); color:var(--terracotta); }
+.cfc-badge-lux{ background:rgba(245,158,11,.25); color:#F59E0B; }
+.calc-finish-card h4{ color:var(--white); font-size:.95rem; margin-bottom:6px; }
+.calc-finish-card p{ color:rgba(255,255,255,.55); font-size:.78rem; line-height:1.45; }
+
+/* Step 4: Addons */
+.calc-addons-list{ display:flex; flex-direction:column; gap:10px; }
+.calc-addon-item{
+  display:flex; align-items:center; gap:14px;
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+  border-radius:10px; padding:14px 18px; cursor:pointer; transition:all .2s;
+}
+.calc-addon-item:hover{ background:rgba(255,255,255,.06); border-color:rgba(194,112,61,.3); }
+.calc-addon-item input{ display:none; }
+.cai-box{
+  width:20px; height:20px; border-radius:5px; border:1.5px solid rgba(255,255,255,.3);
+  display:flex; align-items:center; justify-content:center; flex:none; transition:all .2s;
+}
+.calc-addon-item input:checked + .cai-box{
+  background:var(--terracotta); border-color:var(--terracotta);
+}
+.calc-addon-item input:checked + .cai-box::after{
+  content:'✓'; color:#fff; font-size:.75rem; font-weight:bold;
+}
+.cai-info{ flex:1; }
+.cai-info strong{ display:block; color:var(--white); font-size:.88rem; margin-bottom:2px; }
+.cai-info small{ color:rgba(255,255,255,.5); font-size:.78rem; }
+.cai-price{ color:var(--terracotta); font-weight:600; font-size:.85rem; flex:none; }
+
+/* ================= RIGHT: Live Summary Panel ================= */
+.calc-summary-panel{ position:sticky; top:calc(var(--nav-h) + 20px); }
+.calc-summary-card{
+  background:radial-gradient(130% 120% at 50% 0%, #2a2018 0%, #1a1410 70%, #120e0b 100%);
+  border:1.5px solid rgba(194,112,61,.35); border-radius:20px; padding:32px 28px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.csc-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--terracotta); font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; font-weight:600;
+  margin-bottom:14px;
+}
+.csc-badge svg{ width:16px; height:16px; }
+
+.csc-price-block{ border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:20px; margin-bottom:20px; }
+.csc-price-sub{ display:block; color:rgba(255,255,255,.6); font-size:.82rem; margin-bottom:6px; }
+.csc-price-main{ display:flex; align-items:baseline; gap:3px; flex-wrap:wrap; }
+.csc-curr{ font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--terracotta); font-weight:700; }
+.csc-val{ font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3vw,2.4rem); font-weight:700; color:var(--white); line-height:1; }
+.csc-dash{ font-size:1.5rem; color:rgba(255,255,255,.4); margin:0 4px; }
+.csc-vat-note{ display:block; font-size:.74rem; color:rgba(255,255,255,.4); margin-top:8px; line-height:1.4; }
+
+.csc-specs-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:14px; margin-bottom:22px;
+}
+.csc-spec-item{ display:flex; flex-direction:column; }
+.csc-spec-lbl{ font-size:.72rem; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+.csc-spec-item strong{ color:var(--white); font-size:.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* Timeline block */
+.csc-timeline-block{ margin-bottom:22px; }
+.csc-timeline-block h4{
+  color:var(--white); font-size:.92rem; display:flex; align-items:center; justify-content:space-between;
   margin-bottom:12px;
 }
-.ps-icon svg{ width:22px; height:22px; }
-.ps-card h4{ color:var(--white); font-size:1rem; margin-bottom:4px; }
-.ps-card p{ color:rgba(255,255,255,.55); font-size:.88rem; margin-bottom:10px; }
-.ps-bar{ height:3px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; margin-bottom:6px; }
-.ps-bar span{ display:block; height:100%; background:linear-gradient(90deg, var(--terracotta), #E8945A); border-radius:3px; }
-.ps-card small{ color:rgba(255,255,255,.35); font-size:.75rem; }
+.csc-timeline-block h4 svg{ width:16px; height:16px; color:var(--terracotta); margin-right:6px; vertical-align:middle; }
+.csc-timeline-stages{ display:flex; flex-direction:column; gap:10px; }
+.csc-stage-head{ display:flex; justify-content:space-between; font-size:.76rem; color:rgba(255,255,255,.7); margin-bottom:4px; }
+.csc-stage-head strong{ color:var(--white); }
+.csc-bar{ height:4px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; }
+.csc-bar span{ display:block; height:100%; background:linear-gradient(90deg, var(--terracotta), #E08D52); border-radius:3px; }
 
-.ps-trust{
-  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09);
-  border-radius:var(--radius-lg); padding:18px 20px;
-}
-.ps-trust-row{ display:flex; align-items:center; gap:4px; margin-bottom:8px; }
-.ps-trust-row svg{ width:16px; height:16px; }
-.ps-trust-row span{ font-weight:700; color:var(--white); font-size:.95rem; margin-left:4px; }
-.ps-trust p{ color:rgba(255,255,255,.5); font-size:.82rem; }
+/* Cost distribution bar */
+.csc-distrib-block{ margin-bottom:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); }
+.csc-distrib-lbl{ display:block; font-size:.75rem; color:rgba(255,255,255,.55); margin-bottom:8px; }
+.csc-distrib-bar{ display:flex; height:6px; border-radius:4px; overflow:hidden; margin-bottom:8px; gap:2px; }
+.cdb-mat{ background:#C2703D; }
+.cdb-lab{ background:#E08D52; }
+.cdb-pm{ background:#8A6D3B; }
+.cdb-cert{ background:#6E7355; }
+.csc-distrib-legend{ display:flex; flex-wrap:wrap; gap:10px; font-size:.72rem; color:rgba(255,255,255,.5); }
+.csc-distrib-legend span{ display:flex; align-items:center; gap:4px; }
+.csc-distrib-legend i{ width:7px; height:7px; border-radius:50%; display:inline-block; }
 
-/* ---- Chat panel ---- */
-.planner-chat{
-  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.1);
-  border-radius:16px; overflow:hidden; display:flex; flex-direction:column;
-  min-height:520px;
+/* Actions */
+.csc-actions{ display:flex; flex-direction:column; gap:10px; position:relative; }
+.csc-copy-btn{
+  background:transparent; border:none; color:rgba(255,255,255,.55); font-size:.78rem;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  cursor:pointer; padding:8px; transition:color .2s; font-family:'Inter',sans-serif;
 }
-.chat-header{
-  display:flex; align-items:center; gap:14px;
-  padding:18px 22px; border-bottom:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.04);
-}
-.chat-avatar{
-  width:44px; height:44px; background:linear-gradient(135deg, rgba(194,112,61,.4), rgba(194,112,61,.2));
-  border:1px solid rgba(194,112,61,.4); border-radius:50%;
-  display:flex; align-items:center; justify-content:center; color:var(--terracotta); flex:none;
-}
-.chat-avatar svg{ width:22px; height:22px; }
-.chat-name{ color:var(--white); font-family:'Playfair Display',serif; font-weight:600; font-size:1.02rem; }
-.chat-status{ font-size:.75rem; color:rgba(255,255,255,.5); display:flex; align-items:center; gap:6px; }
-.status-dot{ width:7px; height:7px; background:#4ade80; border-radius:50%; flex:none; animation:pulse-dot 2s ease-in-out infinite; }
-.chat-clear{
-  margin-left:auto; display:flex; align-items:center; gap:6px;
-  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
-  color:rgba(255,255,255,.6); border-radius:8px; padding:7px 14px;
-  font-size:.78rem; cursor:pointer; transition:all .25s; letter-spacing:.04em;
-  font-family:'Inter',sans-serif;
-}
-.chat-clear svg{ width:14px; height:14px; }
-.chat-clear:hover{ background:rgba(255,255,255,.12); color:var(--white); }
+.csc-copy-btn:hover{ color:var(--white); }
+.csc-copy-btn svg{ width:15px; height:15px; }
 
-.chat-messages{
-  flex:1; overflow-y:auto; padding:22px; display:flex; flex-direction:column; gap:16px;
-  scroll-behavior:smooth;
+.copy-toast{
+  opacity:0; visibility:hidden; position:absolute; bottom:-36px; left:50%; transform:translateX(-50%);
+  background:#10B981; color:#fff; font-size:.78rem; font-weight:600; padding:6px 14px;
+  border-radius:20px; transition:all .3s; white-space:nowrap; pointer-events:none;
 }
-.chat-messages::-webkit-scrollbar{ width:4px; }
-.chat-messages::-webkit-scrollbar-track{ background:transparent; }
-.chat-messages::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.15); border-radius:4px; }
+.copy-toast.show{ opacity:1; visibility:visible; bottom:-28px; }
 
-.chat-msg{ display:flex; gap:12px; align-items:flex-start; animation:msgSlide .3s ease both; }
-@keyframes msgSlide{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
-
-.chat-msg-user{ flex-direction:row-reverse; }
-.chat-msg-ai .chat-msg-avatar{
-  width:32px; height:32px; background:rgba(194,112,61,.2); border:1px solid rgba(194,112,61,.3);
-  border-radius:50%; display:flex; align-items:center; justify-content:center;
-  color:var(--terracotta); flex:none; margin-top:2px;
+/* Responsive */
+@media(max-width:1024px){
+  .calc-grid{ grid-template-columns:1fr; }
+  .calc-summary-panel{ position:relative; top:0; }
+  .calc-finish-grid{ grid-template-columns:1fr; }
 }
-.chat-msg-ai .chat-msg-avatar svg{ width:16px; height:16px; }
-
-.chat-bubble{
-  max-width:78%; padding:14px 18px; border-radius:14px; font-size:.93rem; line-height:1.6;
-}
-.chat-msg-ai .chat-bubble{
-  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09);
-  color:rgba(255,255,255,.88); border-radius:4px 14px 14px 14px;
-}
-.chat-msg-user .chat-bubble{
-  background:linear-gradient(135deg, #C2703D, #A85A2C);
-  color:#fff; border-radius:14px 4px 14px 14px; margin-left:auto;
-}
-.chat-bubble p{ margin:0 0 .5em; }
-.chat-bubble p:last-child{ margin-bottom:0; }
-.chat-bubble strong{ color:var(--white); }
-.chat-bubble tr td:first-child{ padding-right:20px; font-weight:600; color:rgba(255,255,255,.9); }
-.chat-bubble tr td{ padding:2px 0; color:rgba(255,255,255,.75); font-size:.88rem; }
-
-/* Typing dots */
-.typing-dots{ display:flex; gap:5px; align-items:center; padding:16px 20px; }
-.typing-dots span{
-  width:7px; height:7px; background:rgba(255,255,255,.4); border-radius:50%;
-  animation:typingBounce 1.2s ease-in-out infinite;
-}
-.typing-dots span:nth-child(2){ animation-delay:.2s; }
-.typing-dots span:nth-child(3){ animation-delay:.4s; }
-@keyframes typingBounce{ 0%,80%,100%{transform:scale(.7);opacity:.5} 40%{transform:scale(1);opacity:1} }
-
-/* Chips */
-.chat-chips{
-  display:flex; flex-wrap:wrap; gap:8px; padding:0 22px 14px;
-}
-.chip{
-  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
-  color:rgba(255,255,255,.75); border-radius:30px; padding:8px 16px;
-  font-size:.8rem; cursor:pointer; transition:all .25s; font-family:'Inter',sans-serif;
-  white-space:nowrap;
-}
-.chip:hover{ background:rgba(194,112,61,.2); border-color:rgba(194,112,61,.4); color:var(--white); }
-
-/* Input row */
-.chat-input-row{
-  display:flex; gap:10px; padding:16px 22px; border-top:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.03);
-}
-.chat-input-row input{
-  flex:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
-  border-radius:10px; padding:12px 16px; color:var(--white); font-size:.93rem;
-  font-family:'Inter',sans-serif; outline:none; transition:border-color .25s;
-}
-.chat-input-row input::placeholder{ color:rgba(255,255,255,.35); }
-.chat-input-row input:focus{ border-color:rgba(194,112,61,.5); }
-#chatSend{
-  width:46px; height:46px; background:var(--terracotta); border:none; border-radius:10px;
-  display:flex; align-items:center; justify-content:center; color:#fff; cursor:pointer;
-  transition:background .25s, transform .25s; flex:none;
-}
-#chatSend svg{ width:18px; height:18px; }
-#chatSend:hover{ background:var(--terracotta-d); transform:scale(1.06); }
-
-.chat-disclaimer{
-  text-align:center; padding:10px 22px 18px; font-size:.76rem; color:rgba(255,255,255,.3);
-}
-.chat-disclaimer a{ color:rgba(255,255,255,.55); text-decoration:underline; }
-
-/* ---- AI Features section ---- */
-.planner-section ~ .section-tint{ background:#0c0a08 !important; }
-.planner-section ~ .section-tint .section-head h2{ color:var(--white); }
-.planner-section ~ .section-tint .eyebrow{ color:var(--terracotta); }
-.ai-features{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:0; }
-.ai-feat{
-  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09);
-  border-radius:var(--radius-lg); padding:32px 26px; text-align:center;
-  transition:border-color .3s, transform .3s;
-}
-.ai-feat:hover{ border-color:rgba(194,112,61,.35); transform:translateY(-4px); }
-.ai-feat-icon{
-  width:56px; height:56px; background:rgba(194,112,61,.15); border-radius:50%;
-  display:flex; align-items:center; justify-content:center; color:var(--terracotta);
-  margin:0 auto 20px;
-}
-.ai-feat-icon svg{ width:26px; height:26px; }
-.ai-feat h4{ color:var(--white); font-size:1.05rem; margin-bottom:10px; }
-.ai-feat p{ color:rgba(255,255,255,.55); font-size:.9rem; line-height:1.6; }
-
-/* Footer on dark page */
-.planner-page .footer{ background:radial-gradient(120% 100% at 50% 0%, #1a1410 0%, #0e0b08 60%); }
-
-/* ---- Responsive ---- */
-@media(max-width:980px){
-  .planner-wrap{ grid-template-columns:1fr; }
-  .planner-sidebar{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .ps-trust{ grid-column:1/-1; }
-  .planner-sidebar .btn{ grid-column:1/-1; }
-  .ai-features{ grid-template-columns:1fr 1fr; }
-}
-@media(max-width:600px){
-  .planner-sidebar{ grid-template-columns:1fr; }
-  .ai-features{ grid-template-columns:1fr; }
-  .chat-chips{ gap:6px; }
-  .chip{ font-size:.75rem; padding:7px 12px; }
+@media(max-width:640px){
+  .calc-type-grid{ grid-template-columns:1fr; }
+  .calc-card{ padding:20px 16px; }
+  .planner-mode-tabs{ width:100%; flex-direction:column; border-radius:16px; }
+  .pm-tab{ width:100%; justify-content:center; }
 }
 </style>
 
